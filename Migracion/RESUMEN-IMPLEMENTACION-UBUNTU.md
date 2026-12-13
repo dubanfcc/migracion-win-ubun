@@ -207,7 +207,7 @@ directorios anidados creados.
 
 | Elemento | Resultado |
 |---|---|
-| `opencode.db` | Sobrescrita con copia Windows (sesiones hasta 17-oct). Sesiones locales dic-11/12 fuera de la db; replay wal híbrido corrupto (faltan frames iniciales de la generación vieja). Salvamento: wal crudo + texto de páginas dic en `Migracion/rescate-accidente-2026-12-13/` (local, no pusheado) |
+| `opencode.db` | Sobrescrita con copia Windows (tabla `session` hasta 17-oct). Rescate dic-13 (replay wal `repair-backups/` 910 frames + `.recover`, 95.430 filas): `tema-win11`/subagentes dic sí están en `session_v2` viva; `migracion` (`ses_d9c5…`) sin filas de mensaje recuperables — contenido perdido, productos intactos. Local: `Migracion/rescate-accidente-2026-12-13/` (no pusheado) |
 | VS Code `settings.json` | Sobrescrita → **restaurada** desde Local History (`User/History`, versión Ubuntu 11-dic; diferencia: 4 claves) |
 | Hermes, `auth.json`, `account/mcp-auth`, `chatLanguageModels` | Sobrescritos pero **idénticos** a D: (sin pérdida) |
 | Carpetas anidadas (`storage/storage`, `snapshot/snapshot`, `snippets/snippets`, `profiles/profiles`, `config-opencode/`) | Borradas; originales intactos |

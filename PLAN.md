@@ -416,11 +416,13 @@ El 12-dic ~23:56 se ejecuto por error la copia **vieja** de D: del script
 (que ignora `--dry-run`) sobre el Ubuntu ya restaurado, hasta que el pipe
 con `head` lo corto en el bucle de extensiones. Danio y estado:
 
-- `opencode.db` sobrescrita con la copia Windows (dic-10, sesiones hasta
-  17-oct): las sesiones locales dic-11/12 ya no estan en la db. El wal
-  crudo y texto rescatado de paginas dic quedaron en
-  `Migracion/rescate-accidente-2026-12-13/` (el replay hibrido salio
-  corrupto por faltar frames iniciales de la generacion vieja).
+- `opencode.db` sobrescrita con la copia Windows (tabla `session` hasta
+  17-oct). Rescate dic-13: replay del wal de `repair-backups/` (910
+  frames) + `sqlite3 .recover` extrajo 95.430 filas; `tema-win11` y
+  subagentes dic **si estan** en `session_v2` viva. La sesion
+  `migracion` (`ses_d9c5a53a3ffet11yxiQ596W36f`) no tiene filas de
+  mensaje recuperables (solo indices/log): contenido perdido, sus
+  productos en disco intactos. Detalle en `Migracion/rescate-accidente-2026-12-13/`.
   Los productos de trabajo dic (archivos) estan intactos y esta sesion
   continuo tras reinicio del servidor.
 - `settings.json` de VS Code sobrescrito: **restaurado** desde Local
