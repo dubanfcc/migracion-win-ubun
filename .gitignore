@@ -1,0 +1,4 @@
+# Rescates con dumps de sesiones (wal/texto): solo locales, no al repo
+Migracion/rescate-accidente-*/
+__pycache__/
+*.pyc

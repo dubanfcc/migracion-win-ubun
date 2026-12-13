@@ -1,0 +1,98 @@
+CONTINUAR DEEPAI CODE Y PROYECTOS EN UBUNTU
+===========================================
+Objetivo: que en el DeepAI Code de Ubuntu aparezcan tus conversaciones
+(hilos) y proyectos de Windows, para seguir trabajando desde Ubuntu.
+
+La carpeta de migracion en el disco D: es:  D:\Migracion-Ubuntu\
+En Ubuntu, montando D: en /mnt/Datos, la ruta es:  /mnt/Datos/Migracion-Ubuntu\
+
+-----------------------------------------------------------------------------
+PASO 1 (en Windows, ANTES de cambiarte a Ubuntu): refrescar el estado
+-----------------------------------------------------------------------------
+El estado copiado en la migracion original quedo viejo. Las conversaciones
+posteriores a esa copia (EFI, OmniRoute, Antigravity, Git, OBS...) solo
+existen en el Windows actual, en ~/.deepai-code\userdata.
+
+En PowerShell de administrador, en Windows:
+
+  $src="$env:USERPROFILE\.deepai-code\userdata"; $dst="D:\Migracion-Ubuntu\05-DeepAI-Code\userdata"
+  New-Item -ItemType Directory -Force $dst | Out-Null
+  foreach($f in 'settings.json','desktop-settings.json','client-settings.json','keybindings.json','statev2.sqlite','execution-owner.sqlite'){ Copy-Item "$src\$f" $dst -Force }
+  Copy-Item "$src\statev2.sqlite-*" $dst -Force -ErrorAction SilentlyContinue
+  robocopy "$src\deepai-history" "$dst\deepai-history" /E /COPY:DAT /R:1 /W:1 /NP /NFL /NDL | Out-Null
+  $files=Get-ChildItem "$dst\deepai-history" -Recurse -File
+  "deepai-history -> Archivos: $($files.Count)  MB: $([math]::Round((($files|Measure-Object Length -Sum).Sum)/1MB,1))"
+
+TRUCO IMPORTANTE: repite ese mismo bloque OTRA VEZ justo antes de cambiarte
+a Ubuntu, con DeepAI Code de Windows YA CERRADO, para que la copia de la
+base statev2.sqlite quede consistente (sin la app escribiendo en medio).
+
+Archivos clave que deben quedar en D:\Migracion-Ubuntu\05-DeepAI-Code\userdata\:
+  statev2.sqlite (+ statev2.sqlite-wal / -shm si existen)
+  execution-owner.sqlite
+  deepai-history\   <- historial de conversaciones
+  settings.json, desktop-settings.json, client-settings.json, keybindings.json
+
+-----------------------------------------------------------------------------
+PASO 2 (en Ubuntu): restaurar SOLO el estado de DeepAI
+-----------------------------------------------------------------------------
+1) Cierra DeepAI Code por completo en Ubuntu.
+2) Confirma la ruta userData de la version Linux (lo esperable es la misma
+   convencion que en Windows: ~/.deepai-code/userdata):
+
+     ls ~/.deepai-code/userdata/ 2>/dev/null || find ~/.config -maxdepth 1 -iname "*deepai*"
+
+3) Si la ruta es ~/.deepai-code/userdata, respalda lo actual y restaura
+   solo el historial (NO se pisan tus settings/login de Ubuntu):
+
+     cp -a ~/.deepai-code/userdata ~/.deepai-code/userdata.backup-pre-restore 2>/dev/null
+     SRC=/mnt/Datos/Migracion-Ubuntu/05-DeepAI-Code/userdata
+     cp -a $SRC/statev2.sqlite* $SRC/execution-owner.sqlite* ~/.deepai-code/userdata/
+     mkdir -p ~/.deepai-code/userdata/deepai-history
+     cp -a $SRC/deepai-history/. ~/.deepai-code/userdata/deepai-history/
+
+   Si la ruta userData en Linux fuera otra (p. ej. ~/.config/...), adapta el
+   destino de las copias a esa carpeta, sin tocar sus settings.
+
+4) Abre DeepAI Code en Ubuntu y verifica que la lista de conversaciones este.
+
+-----------------------------------------------------------------------------
+PASO 3 (en Ubuntu): proyectos en ~/proyectos (copia ACTUAL, no la foto vieja)
+-----------------------------------------------------------------------------
+La carpeta 06-Proyectos-Fuente de D: es una foto anterior a las secciones
+7-10 de la migracion. Mejor copia el escritorio ACTUAL desde la particion F:
+(NTFS, solo lectura alcanza para copiar):
+
+  - Monta F: en Ubuntu (p. ej. /mnt/Fdatos) y D: en /mnt/Datos.
+  - Copia F:\escritorio -> ~/proyectos EXCLUYENDO lo regenerable:
+    node_modules, .venv, venv, __pycache__, .next, .turbo, .cache, build,
+    dist, target, .gradle, coverage, .pytest_cache, .mypy_cache
+    (los .git de cada proyecto SI se conservan: son el puente entre SOs).
+  - Alternativa rapida: ejecuta Restaurar-En-Ubuntu.sh (restaura la foto de
+    D:) y despues sobrescribe la carpeta Migracion de ubuntu-windows con la
+    copia actual tomada desde F:.
+
+Proyecto principal de este trabajo, ya en Ubuntu:
+  ~/proyectos/1-PROYECTOS-VSCODE/ubuntu-windows   (PLAN.md y scripts)
+
+-----------------------------------------------------------------------------
+AVISOS
+-----------------------------------------------------------------------------
+- Los hilos restaurados referencian rutas de workspace de Windows
+  (/f/escritorio/..., C:/...). La lista deberia aparecer; si un hilo falla
+  al abrir por ruta, abre primero el proyecto restaurado en ~/proyectos/...
+  y desde ahi retoma. Los hilos nuevos ya nacen con rutas Linux.
+- NO edites statev2.sqlite a mano para "arreglar" rutas sin revision: mejor
+  pedir revision en la sesion de Ubuntu.
+- La carpeta de migracion contiene secretos (.env, auth.json, tokens de
+  OmniRoute, etc.). Es tu disco local: no la subas a la nube ni a git tal cual.
+- Una vez verificados hilos y proyectos en Ubuntu, la sesion de trabajo
+  continua ALLI (carpeta ~/proyectos/1-PROYECTOS-VSCODE/ubuntu-windows).
+  La sesion vieja de Windows puede cerrarse.
+
+Orden sugerido al llegar a Ubuntu:
+  1) Montar D: en /mnt/Datos y F: en /mnt/Fdatos.
+  2) Paso 2 (estado DeepAI con la app cerrada) y abrir DeepAI: verificar hilos.
+  3) Paso 3 (proyectos) y abrir ubuntu-windows desde ~/proyectos.
+  4) Restaurar-En-Ubuntu.sh para el resto (OpenCode, Hermes, Git, OBS,
+     ruta de grabacion OBS a /mnt/Datos/grabaciones-obs, etc.).
