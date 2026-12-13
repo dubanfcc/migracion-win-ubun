@@ -96,6 +96,7 @@ Copia a `D:\Migracion-Ubuntu\` (carpetas `01`–`10`), con opciones
 3. **OpenCode**: `.config\opencode` completo + `.local\share\opencode`
    (`opencode.db`, `storage\`, `snapshot\`) — rutas XDG ya portables.
 4. **Hermes**: `.hermes\config.yaml` y `.env` (secretos, medio seguro).
+   *(Histórico: Hermes se desinstaló después desde Windows y ya no se usa.)*
 5. **DeepAI Code**: `userdata` (settings/keybindings; hilos con rutas
    Windows no garantizados).
 6. **Proyectos** `F:\escritorio` **excluyendo** `node_modules`, `.venv`,
@@ -137,8 +138,8 @@ Al ejecutar el restore (dic-2026), por bloques:
   `auth.json`, `mcp-auth.json`, `opencode.db`, `storage/` y `snapshot/`
   en `~/.local/share/opencode`. Sesiones legibles; reanudar depende de
   rutas de proyecto.
-- ✅ **Hermes**: `config.yaml` + `.env` en `~/.hermes` (reinstalar agente
-  primero, config después).
+- ✅ **Hermes** (histórico): `config.yaml` + `.env` en `~/.hermes`.
+  Hoy retirado: no reinstalar (ver §10).
 - ✅ **VS Code**: settings/keybindings/snippets/perfiles/chat models
   fusionados. Perfiles regenerados en Linux (extensiones con binarios
   nativos se reinstalan, no se copian).
@@ -240,7 +241,7 @@ main cambia por debajo.
 | OBS | 33.0.2 · config en `~/.config/obs-studio` |
 | Node / npm / Python / Git | v22.24.0 / 10.9.9 / 3.14.4 / 2.53.0 |
 | OmniRoute | 3.8.50 (npm global) · datos en `~/.omniroute` |
-| Hermes | config en `~/.hermes`; CLI no en PATH (sin `hermes`) |
+| Hermes | **Retirado**: desinstalado desde Windows (dic-2026), ya no se usa ni se reinstala; queda solo el dir local histórico `~/.hermes` |
 | Antigravity/DeepAI | dirs presentes (`~/.gemini`, `~/.config/Antigravity`) |
 | `D:` montado | `/mnt/Datos` ntfs3 rw uid=1000 ✅ |
 | `~/proyectos` | ~19 GB (código activo sin regenerables) |
