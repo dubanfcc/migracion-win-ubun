@@ -201,10 +201,13 @@ automontaje antes de montar por `fstab`.
 
 - KVM: `qemu-kvm`, `libvirt-daemon-system`; usuario en grupos `kvm` e
   `input`; regla udev para `/dev/kvm`; AVDs x86_64 con aceleración.
-- zram (`systemd-zram-generator`) + swappiness ~180.
+  **Hecho (14-dic)**: usuario en `kvm,input` y `/dev/kvm` accesible (ACL);
+  queda crear/probar el AVD (`Migracion/PLAN-RMIND-UBUNTU-EMULADOR.md`).
+- zram (`systemd-zram-generator`) + swappiness ~180. **Pendiente**: zram no
+  cargado y swappiness=60; swap actual `/swap.img` 4 GB (2,3 GB usados).
 - Chrome: activar "Ahorro de memoria" (50 pestañas en 16 GB de RAM).
 - Limpieza periódica: kernels viejos, `journalctl --vacuum`, cachés.
-- Re-cifrar `F:\` en Windows si se descifró en el paso 5.3.
+- BitLocker nunca estuvo activo (§5.2): no hay nada que re-cifrar en `F:\`.
 
 ## 9. Decisiones pendientes
 
@@ -212,8 +215,9 @@ automontaje antes de montar por `fstab`.
    archivo (`revelaciones-mentales` 22,1 GB, `TRABAJO-REMOTO`, `motico`,
    `OBS-stream-twitch`) solo para decidir qué código se copia a Ubuntu;
    ya no es requisito de espacio (F: tiene 133 GB libres).
-2. Confirmar si habrá Docker y/o modelos de IA locales
-   (si los hay: objetivo 150 GB, ver sección 4).
+2. Docker: **cerrado de facto** el 14-dic: no instalado y sin uso previsto por
+   ahora. Queda abierto solo el apartado de modelos de IA locales (si se usan:
+   objetivo 150 GB, ver sección 4).
 
 ## 10. Migración de datos y configuración Windows → Ubuntu
 
@@ -234,6 +238,9 @@ automontaje antes de montar por `fstab`.
     con DPAPI (clave de Windows) y **no se descifran en Linux**: habrá que
     volver a iniciar sesión en los sitios. Resolver con Sync o exportando
     contraseñas (CSV) antes de migrar.
+  - **Estado (14-dic)**: Chrome Sync resolvió marcadores y contraseñas en
+    Ubuntu; el perfil local quedó con Sync y ya no depende de la copia
+    manual del perfil.
 - **Yandex Browser**: **no existe versión para Linux**. No se puede migrar
   el navegador tal cual. Opciones: exportar marcadores (HTML) e importarlos
   en Chrome/Firefox de Ubuntu; los grupos de pestañas de Yandex no se
@@ -288,6 +295,9 @@ El más portable, porque ya usa rutas estilo XDG en Windows:
   `node_modules`.
 
 ### 10.4 Hermes Agent
+
+> **Retirado (dic-2026)**: Hermes se desinstaló de Windows y ya no se usa ni
+> se reinstala. `~/.hermes` queda solo como directorio histórico.
 
 - Configuración del agente: `C:\Users\<usuario>\.hermes\config.yaml` y
   `.env` → copiar a `~/.hermes/` en Linux **solo por medio seguro**
@@ -458,6 +468,26 @@ Consecuencias (documentadas, **nada ejecutado todavía**):
   se trabajan desde Windows sin remoto (entonces bare en `D:\Repositorios`).
 - Para abrir un proyecto A desde Ubuntu: `/mnt/Escritorio-F/escritorio/...`.
   No crear copias nuevas en `~/proyectos`.
+
+### Estado verificado 2026-12-14
+
+Comprobado en el sistema real (no solo en el plan):
+
+| Pieza | Estado |
+|---|---|
+| Ubuntu / disco | 26.04 · `/` 118 GB, 44 GB libres |
+| Montajes | `/mnt/Datos` (D:) y `/mnt/Escritorio-F` (F:) ntfs3 rw |
+| KVM | usuario en grupos `kvm,input`; `/dev/kvm` accesible; AVD sin probar |
+| zram / swap | zram no cargado · `/swap.img` 4 GB (2,3 GB usados) · swappiness 60 |
+| Java | OpenJDK 17 en `~/opt/jdk-17` |
+| Node / Python / Git | 22.24.0 / 3.14.4 / 2.53.0 |
+| VS Code | 1.150.0 · 49 extensiones |
+| Docker | no instalado (decisión de facto: sin Docker por ahora) |
+| `~/proyectos` | 19 GB |
+| `D:\Migracion-Ubuntu` | carpetas 01–10 + LEEME + scripts, intacta |
+
+El clon de `F:` de este repo sigue existiendo y es prescindible: ext4 va por
+delante y ya está empujado a `origin/main`.
 
 ### Verificación 13-dic-2026 (solo lectura — no se ha borrado nada)
 
