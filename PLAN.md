@@ -1017,11 +1017,11 @@ no instalado). Vía limpia pendiente si se quisiera: `fdinfo` +
 | Autostart usuario | `web-fondo.desktop` (fondo Artificial Analysis) y `omniroute.desktop` |
 | Dock | `ubuntu-dock` DESHABILITADA; posición de `dash-to-dock` = `LEFT` |
 | Snaps | 14 (Firefox, snap-store, firmware-updater, gtk-common-themes, icon-theme-papirus, mesa-2404, gnome-46-2404…) |
-| `ufw` | Desactivado (`/etc/ufw/ufw.conf` → `ENABLED=no`; la unidad `ufw.service` figura `active` pero no carga reglas) |
+| `ufw` | **Activo (14-dic)**: `deny incoming`, `allow outgoing`; abiertos 8081, 19000 y 19001/tcp para Expo |
 
 ### 14.7 Pendiente derivado de esta sección
 
 - Relogin para activar el parche de GPU de `vitals widget`.
-- Decidir si se activa `ufw` (`ENABLED=no`): si se activa, permitir antes
-  `adb`/emulador, mDNS y el servidor local de Expo.
+- `ufw` activo desde el 14-dic: si se abre un servidor nuevo, añadir regla
+  (`ufw allow <puerto>`); `omniroute` en 20128 queda solo en localhost.
 - Decidir GPU real vía `fdinfo` (sin root) o dejar la aproximación actual.

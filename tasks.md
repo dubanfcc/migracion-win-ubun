@@ -140,8 +140,8 @@ Detalle y evidencias: [`PLAN.md`](PLAN.md) §14.
 - [x] Limpiar 3 extensiones fantasma de `enabled-extensions`
       (`clipboard-indicator`, `blur-my-shell`, `Vitals@CoreCoding.com`)
 - [ ] Relogin para activar el parche de GPU de `vitals widget`
-- [ ] Decidir si se activa `ufw` (hoy inactivo: `ENABLED=no`; la unidad
-      `ufw.service` sí figura `active`)
+- [x] `ufw` activado (14-dic): `deny incoming`, `allow outgoing` y
+      8081/19000/19001/tcp para Expo; verificado internet y loopback
 - [ ] Opcional: GPU real vía `fdinfo`/`drm-client-id` (sin root) en lugar de
       la aproximación por frecuencia
 
