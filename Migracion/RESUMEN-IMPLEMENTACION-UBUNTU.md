@@ -7,6 +7,8 @@ repetible paso a paso (sección 12).
 - Origen del plan: `PLAN.md` (secciones 1–12) en la raíz del repo.
 - Scripts: `Migracion/Migrar-A-Ubuntu.ps1`, `Migracion/Restaurar-En-Ubuntu.sh`.
 - Convención: ✅ verificado en disco/sistema · 📋 planeado, no ejecutado/verificado · ⚠️ divergencia.
+- Actualizado 2026-12-14: KVM en grupos `kvm,input`, Java 17, Chrome Sync
+  resuelto, Docker cerrado de facto y swap real (2,3 GB usados).
 
 ---
 
@@ -237,18 +239,19 @@ main cambia por debajo.
 | SO / kernel | Ubuntu 26.04.1 LTS · 7.0.0-48-generic |
 | VS Code | 1.150.0 · 49 extensiones instaladas |
 | OpenCode | v2.5.1 · config/datos en rutas XDG |
-| Chrome | 159.0.8154.58 · perfil propio en `~/.config/google-chrome` |
+| Chrome | 159.0.8154.58 · perfil propio con Chrome Sync (marcadores/contraseñas ok) |
 | OBS | 33.0.2 · config en `~/.config/obs-studio` |
 | Node / npm / Python / Git | v22.24.0 / 10.9.9 / 3.14.4 / 2.53.0 |
+| Java | OpenJDK 17 en `~/opt/jdk-17` |
 | OmniRoute | 3.8.50 (npm global) · datos en `~/.omniroute` |
 | Hermes | **Retirado**: desinstalado desde Windows (dic-2026), ya no se usa ni se reinstala; queda solo el dir local histórico `~/.hermes` |
 | Antigravity/DeepAI | dirs presentes (`~/.gemini`, `~/.config/Antigravity`) |
 | `D:` montado | `/mnt/Datos` ntfs3 rw uid=1000 ✅ |
 | `~/proyectos` | ~19 GB (código activo sin regenerables) |
-| Swap | ⚠️ `/swap.img` 4 GB (3,7 GB usados); swappiness 60 |
+| Swap | ⚠️ `/swap.img` 4 GB (2,3 GB usados); swappiness 60 |
 | zram | ⚠️ no cargado (planeado §8: `systemd-zram-generator`, swappiness ~180) |
-| KVM | ⚠️ `/dev/kvm` existe, pero usuario **no** está en grupos `kvm`/`input`/`libvirt` |
-| Docker | 📋 no instalado (decisión pendiente PLAN §9) |
+| KVM | ✅ usuario en grupos `kvm,input`; `/dev/kvm` accesible; AVD sin probar |
+| Docker | no instalado (decisión de facto: sin Docker por ahora) |
 
 ## 11. Análisis: qué funcionó, qué falló, riesgos
 
@@ -312,12 +315,14 @@ dumps de rescate.
 ## 13. Pendientes (checklist)
 
 - [ ] Instalar 4 extensiones VS Code faltantes (o aceptar Settings Sync).
-- [ ] Chrome Sync/re-login y verificar marcadores/contraseñas.
+- [x] Chrome Sync/re-login y marcadores/contraseñas (resuelto 14-dic).
 - [ ] Recrear dependencias por proyecto activo (`node_modules`, `.venv`, builds).
 - [ ] Revisar rutas Windows residuales (DeepAI, OpenCode, OBS, Antigravity).
-- [ ] zram + swappiness ~180; revisar swap 4 GB (3,7 GB en uso).
-- [ ] Grupos `kvm`/`input`/`libvirt`; probar AVD con KVM.
-- [ ] Decisión Docker/modelos locales (PLAN §9).
+- [ ] zram + swappiness ~180; revisar swap 4 GB (2,3 GB en uso).
+- [x] Grupos `kvm`/`input` verificados (14-dic).
+- [ ] Probar AVD con KVM.
+- [x] Docker: sin Docker por ahora (decisión 14-dic).
+- [ ] Decidir modelos de IA locales (si se usan: objetivo 150 GB).
 - [ ] Windows → Win11 cuando `C:` tenga >40 GB libres y Ubuntu lleve
       ~1 semana de uso real; verificar TPM/PTT con PC Health Check.
 - [ ] Limpieza periódica: kernels viejos, `journalctl --vacuum`, cachés.

@@ -1,5 +1,9 @@
 # Sesión `tema-win11` rescatada — ses_d9c516fa0ffezfpWXACKPq4LyJ
 
+> Nota 2026-12-14: documento histórico de la sesión rescatada. Los números
+> citados (`PLAN.md` 392 líneas, 3 archivos) corresponden a dic-13 y ya no
+> reflejan el repo actual.
+
 - Proyecto: `31d643d23be1fab9aa8d88200d720689a346970a` · Directorio: `/home/hxc/Documentos/Proyecto predeterminado`
 - Creada: 2026-12-11 05:58 UTC · Última actividad: 2026-12-13 04:45 UTC
 - Mensajes recuperados: 26 · Partes: 37
