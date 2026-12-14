@@ -2,3 +2,15 @@
 Migracion/rescate-accidente-*/
 __pycache__/
 *.pyc
+
+# Secretos y estado local: nunca al repo
+.env
+.env.*
+!.env.example
+auth.json
+mcp-auth.json
+account.json
+*.sqlite-wal
+*.sqlite-shm
+opencode.db-wal
+opencode.db-shm

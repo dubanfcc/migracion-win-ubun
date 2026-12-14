@@ -3,7 +3,7 @@
 # Evita diffs fantasma CRLF<->LF al alternar Windows y Ubuntu.
 # No hace reescritura masiva: los ficheros ya versionados con CRLF
 # conservan su contenido y solo pasan a LF cuando se editen y commiteen.
-* text=auto
+* text=auto eol=lf
 # Binarios y herramientas de Windows que deben seguir en CRLF
 *.png binary
 *.jpg binary
