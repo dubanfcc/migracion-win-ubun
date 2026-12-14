@@ -981,11 +981,15 @@ Parche (`gpu.js`, copia original en `gpu.js.bak.20261213235126`):
 2. Nuevo helper `_readIntelUsage()` que convierte frecuencia → % con el
    rango real 300–1100 MHz.
 
-Limitación conocida y aceptada: **es una aproximación por frecuencia, no %
-real de uso**. El kernel no expone uso de la UHD 620 sin root (`debugfs`
-montado `700 root`, usuario **no** está en grupo `render`, `intel_gpu_top`
-no instalado). Vía limpia pendiente si se quisiera: `fdinfo` +
-`drm-client-id` (sin root). **Requiere relogin** para cargar el módulo nuevo.
+El % por frecuencia resultó **falso en reposo** (14-dic): con la GPU a
+300 MHz en mínimo marcaba 0–2 % mientras el busy-time real de render era
+~13 % (GNOME compone a frecuencia mínima pero el motor está ocupado esa
+fracción del tiempo). Sustituido por medición real sin root vía
+`/proc/<pid>/fdinfo`: `drm-engine-<motor>: <ns busy>` por `drm-client-id`
+(delta busy / delta wall del motor más ocupado, como `intel_gpu_top`),
+con la fórmula de frecuencia como fallback. Verificado con `gjs`
+(0 % → 13 %, 13 %) y recargando la extensión sin cerrar sesión; backup
+en `gpu.js.bak-freq-20261214`.
 
 ### 14.5 Tema de iconos y aviso «Missing theme snaps»
 
@@ -1021,7 +1025,7 @@ no instalado). Vía limpia pendiente si se quisiera: `fdinfo` +
 
 ### 14.7 Pendiente derivado de esta sección
 
-- Relogin para activar el parche de GPU de `vitals widget`.
+- Parche de GPU de `vitals widget` activo (relogin 14-dic) y medición real
+  por `fdinfo` aplicada el mismo día (§14.4); ya no queda pendiente.
 - `ufw` activo desde el 14-dic: si se abre un servidor nuevo, añadir regla
   (`ufw allow <puerto>`); `omniroute` en 20128 queda solo en localhost.
-- Decidir GPU real vía `fdinfo` (sin root) o dejar la aproximación actual.

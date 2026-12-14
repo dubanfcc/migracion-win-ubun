@@ -139,11 +139,12 @@ Detalle y evidencias: [`PLAN.md`](PLAN.md) §14.
       (`PLAN.md` §14.5)
 - [x] Limpiar 3 extensiones fantasma de `enabled-extensions`
       (`clipboard-indicator`, `blur-my-shell`, `Vitals@CoreCoding.com`)
-- [ ] Relogin para activar el parche de GPU de `vitals widget`
+- [x] Relogin para activar el parche de GPU de `vitals widget` (14-dic)
 - [x] `ufw` activado (14-dic): `deny incoming`, `allow outgoing` y
       8081/19000/19001/tcp para Expo; verificado internet y loopback
-- [ ] Opcional: GPU real vía `fdinfo`/`drm-client-id` (sin root) en lugar de
-      la aproximación por frecuencia
+- [x] GPU real vía `fdinfo`/`drm-client-id` en `vitals widget` (14-dic):
+      busy-time por motor; la aproximación por frecuencia marcaba 0 %
+      en reposo con ~13 % de render real. Backup `gpu.js.bak-freq-20261214`
 
 ## Proyectos y Android
 
