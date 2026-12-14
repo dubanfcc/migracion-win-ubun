@@ -63,7 +63,9 @@ cerrar una tarea, marcar aquí y actualizar `PLAN.md` si cambia el estado.
 Detalle y evidencias: [`PLAN.md`](PLAN.md) §11 «Sesión de sincronización».
 
 - [x] Bare puentes `D:\Repositorios\motico-app.git` (`98d4e03`) y
-      `rmind-studio.git` (`263e0c4`) + remoto `local` en cada clon
+      `rmind-studio.git` (`782893a`) + remoto `local` en cada clon
+- [x] Repos publicados: `dubanfcc/rmind-studio` y `dubanfcc/motico-app`
+      con `origin` en ext4 y en `F:`
 - [x] `.gitattributes` (`text=auto`, `.ps1`/`.bat` en CRLF, binarios) en los
       6 repos de clase B
 - [x] Clones de `F:` de `sdd`, `rmind-studio` y `motico-app` puestos en el
@@ -74,9 +76,10 @@ Detalle y evidencias: [`PLAN.md`](PLAN.md) §11 «Sesión de sincronización».
       usuario; el login real es `duban.analyst@gmail.com`
 - [x] Borrados los 4 tokens huérfanos `ubuntu-push*` creados durante las
       pruebas
-- [ ] Regenerar el token `ubuntu-laptop-dubanfcc` (quedó expuesto) y elegir
-      `credential.helper` (p. ej. `store`) para que `git push` funcione sin
-      pegarlo a mano
+- [x] Token `ubuntu-laptop-dubanfcc`: **obsoleto**, no se regenera. Todos
+      los `origin` pasaron a SSH (`git@github.com:`) y la clave
+      `~/.ssh/id_ed25519_github` responde *Hi dubanfcc!*; git ya no pide
+      token. Solo haría falta uno para la API (p. ej. `gh`)
 - [x] `vital-veterinaria`: CTA GHL → `api.leadconnectorhq.com/.../g2fnDwBvdaDMVgAcv5kn`
       confirmado como definitivo
 
@@ -94,17 +97,16 @@ están (sin borrar).
 
 ## Pendiente de commit
 
-- [ ] `sdd-mi-fabrica-de-landings`: 52 cambios reales (CTA GHL ya
-      confirmado + `skills/` movido a `.opencode/skills/` con
-      `auditar-densidad.mjs`)
-- [ ] `rmind-studio`: 16 cambios (`loudness.mjs`, `smoke-engines.mjs`,
+- [x] `sdd-mi-fabrica-de-landings`: `7559b01` (CTA GHL + `skills/` a
+      `.opencode/skills/`); `dist-ghl/` añadido a `.gitignore`
+- [x] `rmind-studio`: `782893a` (`loudness.mjs`, `smoke-engines.mjs`,
       `apply.mjs`, `src/render/`)
-- [ ] `proyecto-contabilidad`: 15 cambios (`app.py`, `detector.py`,
-      `inyeccion.py`)
-- [ ] `hermes-contador-skills`: 72 ficheros, **solo CRLF** (decidir commit
-      EOL o dejar como está)
-- [ ] `mi-fabrica-de-landings`: `.opencode/` sin trackear (decidir trackear
-      en `.gitignore`)
+- [x] `proyecto-contabilidad`: `daab889` sin los 2 Excel (60 MB + 11 MB);
+      `.gitignore` con `formatos-excel/`, `app/bases/aa-*.xlsm`
+- [x] `hermes-contador-skills`: `092740a` solo EOL (`--ignore-cr-at-eol`
+      vacío)
+- [x] `mi-fabrica-de-landings`: `.opencode/` versionado (45 ficheros) con
+      las mismas reglas que `sdd`
 
 ## Sistema pendiente
 
@@ -113,7 +115,8 @@ están (sin borrar).
 - [x] zram 6 GB (zstd, prioridad 100) + swappiness 180 + page-cluster 0
 - [x] Revisar swapfile: 4 GB, 2,6 GB usados sin presión (PSI 0) y zram 3,4×;
       se mantiene 4 GB, subir solo si zram se llena o aparece `full avg10>5`
-- [ ] Limpieza periódica: kernels viejos, `journalctl --vacuum`, cachés
+- [x] Limpieza revisada (14-dic): 1 solo kernel instalado (nada que
+      purgar), journal 79 MB y `/var/cache/apt` 284 MB (sanos, sin tocar)
 - [x] Docker: sin Docker por ahora
 - [x] Modelos de IA locales: no se usan (decisión 14-dic)
 
