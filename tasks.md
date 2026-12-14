@@ -108,7 +108,8 @@ están (sin borrar).
 - [x] KVM: usuario en grupos `kvm,input`
 - [x] Java 17 (`~/opt/jdk-17`)
 - [x] zram 6 GB (zstd, prioridad 100) + swappiness 180 + page-cluster 0
-- [ ] Revisar swap: 4 GB (2,9 GB usados); el plan pedía 8 GB
+- [x] Revisar swapfile: 4 GB, 2,6 GB usados sin presión (PSI 0) y zram 3,4×;
+      se mantiene 4 GB, subir solo si zram se llena o aparece `full avg10>5`
 - [ ] Limpieza periódica: kernels viejos, `journalctl --vacuum`, cachés
 - [x] Docker: sin Docker por ahora
 - [x] Modelos de IA locales: no se usan (decisión 14-dic)

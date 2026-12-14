@@ -210,7 +210,7 @@ automontaje antes de montar por `fstab`.
   `Migracion/PLAN-RMIND-UBUNTU-EMULADOR.md`.
 - zram: **Hecho (14-dic)**: `/dev/zram0` 6 GB zstd, prioridad 100,
   `vm.swappiness=180`, `vm.page-cluster=0`. Swapfile `/swap.img` 4 GB queda
-  como desbordamiento frío (2,9 GB usados).
+  como desbordamiento frío (2,6 GB usados).
 - OBS: perfiles con `FilePath`/`RecFilePath` en `/mnt/Datos/grabaciones-obs`
   y plugins instalados. **Hecho (14-dic)**.
 - Chrome: activar "Ahorro de memoria" (50 pestañas en 16 GB de RAM).
@@ -485,7 +485,7 @@ Comprobado en el sistema real (no solo en el plan):
 | Ubuntu / disco | 26.04 · `/` 118 GB, 44 GB libres |
 | Montajes | `/mnt/Datos` (D:) y `/mnt/Escritorio-F` (F:) ntfs3 rw |
 | KVM | usuario en grupos `kvm,input`; `/dev/kvm` accesible; AVD `rmind_api35` creado y probado |
-| zram / swap | zram 6 GB zstd activo (prio 100) · swapfile 4 GB (2,9 GB usados) · swappiness 180 |
+| zram / swap | zram 6 GB zstd activo (prio 100) · swapfile 4 GB (2,6 GB usados) · swappiness 180 |
 | Java | OpenJDK 17 en `~/opt/jdk-17` |
 | Android | SDK mínimo (platform 35/36) · AVD `rmind_api35` · APK debug generado |
 | Node / Python / Git | 22.24.0 / 3.14.4 / 2.53.0 |

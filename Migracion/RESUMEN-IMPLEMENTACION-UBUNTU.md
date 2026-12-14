@@ -9,7 +9,7 @@ repetible paso a paso (sección 12).
 - Convención: ✅ verificado en disco/sistema · 📋 planeado, no ejecutado/verificado · ⚠️ divergencia.
 - Actualizado 2026-12-14: KVM en grupos `kvm,input`, Java 17, Chrome Sync
   resuelto, Docker cerrado de facto, zram 6 GB activo y swap real
-  (2,9 GB usados).
+  (2,6 GB usados).
 
 ---
 
@@ -126,7 +126,7 @@ pisa), instala OmniRoute con `npm i -g` y las extensiones con
    EFI existente montada en `/boot/efi` **sin formatear** (dual boot
    GRUB intacto). Sin partición swap separada.
 2. ⚠️ Swap resultante: `/swap.img` de **4 GB** (no los 8 GB planeados);
-   con zram de 6 GB por delante, 2,9 GB usados en el swapfile.
+   con zram de 6 GB por delante, 2,6 GB usados en el swapfile.
 3. ✅ `D:` (HDD NTFS, sin cambiar formato) montado fijo en `/mnt/Datos`
    con driver `ntfs3`, `defaults,noatime,nofail,uid=1000,gid=1000`
    (verificado: `rw,noatime,uid=1000,gid=1000,acl,iocharset=utf8`).
@@ -250,7 +250,7 @@ main cambia por debajo.
 | Antigravity/DeepAI | dirs presentes (`~/.gemini`, `~/.config/Antigravity`) |
 | `D:` montado | `/mnt/Datos` ntfs3 rw uid=1000 ✅ |
 | `~/proyectos` | ~19 GB (código activo sin regenerables) |
-| Swap | ✅ `/swap.img` 4 GB (2,9 GB usados); zram por delante de disco |
+| Swap | ✅ `/swap.img` 4 GB (2,6 GB usados); zram por delante de disco |
 | zram | ✅ `/dev/zram0` 6 GB zstd, prioridad 100; swappiness 180, page-cluster 0 |
 | KVM | ✅ usuario en grupos `kvm,input`; `/dev/kvm` accesible; AVD probado |
 | Docker / IA local | sin Docker y sin modelos locales (decisión 14-dic) |
@@ -273,7 +273,7 @@ como recuperación de settings; git como sincronizador entre SOs.
 - Ejecución sin verificación de ruta/script (error humano) amplificó
   todo lo anterior.
 - Post-instalación §8: KVM y Android resueltos el 14-dic; zram activo (6 GB,
-  zstd). Swapfile de 4 GB se queda justo bajo carga (2,9 GB usados).
+  zstd). Swapfile de 4 GB se queda justo bajo carga (2,6 GB usados).
 
 **Riesgos abiertos:** secretos solo en `.env`/`auth.json` locales (bien,
 nunca al repo); dumps de rescate con texto de sesiones fuera de git a
@@ -323,7 +323,7 @@ dumps de rescate.
 - [x] Rutas Windows residuales: DeepAI 0 reemplazos; OBS/Antigravity solo en logs.
 - [x] `sincronizar-sesiones-opencode.py --apply`: 485 filas, 0 rutas Windows.
 - [x] zram 6 GB (zstd, prioridad 100) + swappiness 180 + page-cluster 0.
-- [ ] Revisar swapfile 4 GB (2,9 GB usados); ampliar solo si zram se llena.
+- [x] Swapfile revisado: 4 GB, 2,6 GB usados sin presión (PSI 0); se mantiene.
 - [x] Grupos `kvm`/`input` verificados (14-dic).
 - [x] AVD `rmind_api35` creado y probado (web + nativa).
 - [x] Docker: sin Docker por ahora (decisión 14-dic).
