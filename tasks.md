@@ -54,6 +54,54 @@ cerrar una tarea, marcar aquí y actualizar `PLAN.md` si cambia el estado.
 - [x] Bug `%2C` del autostart corregido + `.desktop` local válido
 - [x] Push a `origin/main`
 
+## Sincronización Windows/Ubuntu (14-dic-2026)
+
+Detalle y evidencias: [`PLAN.md`](PLAN.md) §11 «Sesión de sincronización».
+
+- [x] Bare puentes `D:\Repositorios\motico-app.git` (`98d4e03`) y
+      `rmind-studio.git` (`263e0c4`) + remoto `local` en cada clon
+- [x] `.gitattributes` (`text=auto`, `.ps1`/`.bat` en CRLF, binarios) en los
+      6 repos de clase B
+- [x] Clones de `F:` de `sdd`, `rmind-studio` y `motico-app` puestos en el
+      mismo `HEAD` que ext4 (fast-forward vía `local`)
+- [x] Push `thascont` `4a0b877` y `sdd-mi-fabrica-de-landings` `d38566a`
+- [x] Push `rmind` `644eaeb` y `migracion-win-ubun` (`origin/main` al día)
+- [x] Diagnostics del login: `ubuntu-laptop-dubanfcc` es un token, no un
+      usuario; el login real es `duban.analyst@gmail.com`
+- [x] Borrados los 4 tokens huérfanos `ubuntu-push*` creados durante las
+      pruebas
+- [ ] Regenerar el token `ubuntu-laptop-dubanfcc` (quedó expuesto) y elegir
+      `credential.helper` (p. ej. `store`) para que `git push` funcione sin
+      pegarlo a mano
+- [x] `vital-veterinaria`: CTA GHL → `api.leadconnectorhq.com/.../g2fnDwBvdaDMVgAcv5kn`
+      confirmado como definitivo
+
+## Proyectos descartados (14-dic-2026)
+
+Decisión del usuario: no se trabaja más en estos; **no** se les crea bare ni
+remoto y no se commitean sus cambios pendientes. Las copias se dejan como
+están (sin borrar).
+
+- [x] `forecasting-ventas` — descartado
+- [x] `Rmind-070426` — descartado
+- [x] `TRABAJO-REMOTO` (paraguas) — descartado como proyecto git
+- [x] `CURSO` — descartado
+- [x] `Headspace` — descartado
+
+## Pendiente de commit
+
+- [ ] `sdd-mi-fabrica-de-landings`: 52 cambios reales (CTA GHL ya
+      confirmado + `skills/` movido a `.opencode/skills/` con
+      `auditar-densidad.mjs`)
+- [ ] `rmind-studio`: 16 cambios (`loudness.mjs`, `smoke-engines.mjs`,
+      `apply.mjs`, `src/render/`)
+- [ ] `proyecto-contabilidad`: 15 cambios (`app.py`, `detector.py`,
+      `inyeccion.py`)
+- [ ] `hermes-contador-skills`: 72 ficheros, **solo CRLF** (decidir commit
+      EOL o dejar como está)
+- [ ] `mi-fabrica-de-landings`: `.opencode/` sin trackear (decidir trackear
+      en `.gitignore`)
+
 ## Sistema pendiente
 
 - [x] KVM: usuario en grupos `kvm,input`

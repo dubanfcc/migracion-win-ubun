@@ -639,6 +639,95 @@ Estado actual de `~/proyectos`: `1-PROYECTOS-VSCODE` (443 MB),
 `OBS-stream-twitch` (4,9 GB), `motico` (272 MB),
 `revelaciones-mentales` (5,0 GB), `TRABAJO-REMOTO` (8,1 GB) = ~19 GB.
 
+### Sesión de sincronización 14-dic-2026 (cierre del día)
+
+Trabajo ejecutado después del dedup, para que los dos SO no vuelvan a
+divergir. Todo verificado en el sistema, no en el plan.
+
+**1. Puentes bare (`D:\Repositorios` = `/mnt/Datos/Repositorios`)**
+
+`motico-app.git` y `rmind-studio.git`: ninguno de los dos repos tenía
+remoto, así que se crearon dos bare para poder sincronizarlos entre SO:
+
+| Bare | Rama | Commit |
+|---|---|---|
+| `motico-app.git` | `master` | `98d4e03` |
+| `rmind-studio.git` | `master` | `263e0c4` |
+
+En cada clon (ext4 y F:) existe un remoto **`local`** al bare. Ritual de
+doble SO: `git push local <rama>` al terminar y `git pull local <rama>`
+al llegar. `git push` a secas **no** toca `local`: hay que nombrarlo.
+
+**2. `.gitattributes` en los 6 repos de clase B**
+
+`motico-app`, `rmind-studio`, `Rmind`, `ubuntu-windows`,
+`mi-fabrica-de-landings`, `sdd-mi-fabrica-de-landings`:
+
+```
+* text=auto
+*.bat *.cmd *.ps1 *.sln *.csproj   text eol=crlf
+*.png *.jpg *.pdf *.xlsx *.docx *.zip *.mp4 *.psd *.wav *.ttf *.lnk …  binary
+```
+
+`text=auto` (y **no** `eol=lf` forzado): verificado en un repo de prueba
+que `text=auto` no reescribe lo ya versionado —los CRLF del índice pasan
+a LF cuando el fichero se edita y se commitea—, mientras que `eol=lf`
+habría cambiado de golpe ~190 ficheros de `Rmind` en el primer `git add`.
+Los `.ps1`/`.bat` se quedan en CRLF (AGENTS.md, regla 5).
+
+**3. Clones de `F:` sincronizados (fast-forward)**
+
+Los tres clones de clase B iban un commit por detrás (les faltaba el de
+`.gitattributes`) y `git pull origin` no servía desde Ubuntu porque el
+helper `credential provider=github` es de VS Code/Windows. Se sincronizaron
+con el remoto `local`:
+
+| Repo | F: antes | F: ahora | ext4 |
+|---|---|---|---|
+| `sdd-mi-fabrica-de-landings` | `1ae154e` | `d38566a` | `d38566a` |
+| `rmind-studio` | `482866e` | `263e0c4` | `263e0c4` |
+| `motico-app` | `2ece7a6` | `98d4e03` | `98d4e03` |
+
+En `sdd` el remoto `local` del clon de F: apunta al clon **ext4**
+(`file://`), no a GitHub, para no dejar el token escrito en `F:`.
+
+**4. Pushes a GitHub (14-dic-2026)**
+
+| Repo | Commit | Estado |
+|---|---|---|
+| `dubanfcc/thascont` | `4a0b877` | ✅ |
+| `dubanfcc/sdd-mi-fabrica-de-landings` | `d38566a` | ✅ |
+| `dubanfcc/rmind` | `644eaeb` | ✅ |
+| `dubanfcc/migracion-win-ubun` | `06b7b52` | ✅ |
+| `dubanfcc/app-contador-drpn` | `origin/dev-app` | ✅ ya al día |
+| `dubanfcc/hermes-contador-skills` | `origin/main` | ✅ ya al día |
+
+**Autenticación (incidente y aprendizaje).** `ubuntu-laptop-dubanfcc` es
+el *nombre de un token*, no un usuario: usarlo como login devuelve
+«Incorrect username or password». El usuario real es
+`duban.analyst@gmail.com`. En Ubuntu no hay `gh` ni `.git-credentials` y
+la única línea de credential es `credential "https://api.github.com"
+provider = github`, que sin VS Code no resuelve nada: de ahí el
+`fatal: could not read Username for 'https://github.com'`. Durante las
+pruebas se generaron 4 tokens huérfanos (`ubuntu-push`, `-2`, `-3`, `-4`)
+que **se borraron** desde la web. Pendiente del usuario: **regenerar**
+`ubuntu-laptop-dubanfcc`, porque su valor quedó expuesto en el chat, y
+opcionalmente `git config --global credential.helper store`.
+
+**5. Proyectos descartados (decisión 14-dic-2026)**
+
+No se trabaja más en `forecasting-ventas`, `Rmind-070426`,
+`TRABAJO-REMOTO` (paraguas), `CURSO` y `Headspace`. **No se les crea
+bare ni remoto y no se commitearán sus cambios pendientes.** Las copias
+existentes se dejan como están (aún no se borran).
+
+**6. `vital-veterinaria`: cambio de CTA confirmado como definitivo**
+
+El formulario GHL pasó de `https://oqpia.dubanfcc.xyz/widget/form/C4LObFZBIiHpCitjCcHE`
+a `https://api.leadconnectorhq.com/widget/form/g2fnDwBvdaDMVgAcv5kn`.
+Es intencionado y debe quedar en `sdd-mi-fabrica-de-landings`; no es una
+prueba local.
+
 ### Ejecución preparada
 
 Scripts en `Migracion/` del repo (probados en modo simulación):
