@@ -718,6 +718,27 @@ Antes de publicar se revisó que el historial no tuviera `ghp_`/`sk-`/`AKIA`
 ni `.env` versionados, y que `.git` fuera pequeño (`rmind-studio` 2,5 MB,
 `motico-app` 4,3 MB).
 
+**5. Sesiones de OpenCode remapeadas (14-dic-2026)**
+
+`sincronizar-sesiones-opencode.py --apply` sobre `opencode.db`: 452 filas
+en el primer pase y 33 en el segundo (`C:/Users/hxc/...` y `C:/tmp`, que
+faltaban en `MAPS`). Resultado: **0 rutas Windows** en `session`,
+`session_v2`, `project`, `project_directory` y `worktree`, y
+`PRAGMA quick_check` = `ok`. Las 19 sesiones de Hermes apuntaban a
+`C:/Users/hxc/AppData/Local/...` y quedaron bajo
+`~/.local/share/hermes`. Respaldos en `~/.local/share/opencode/backups/`:
+`opencode.db-antessync-20261214-030249` (estado previo a todo) y
+`-030407` (antes del segundo pase).
+
+Cuatro filas siguen apuntando a proyectos borrados
+(`archivos-para-inicio-projectos-copiar-pegar` ×3, worktree
+`iridescent-print` ×1). Para que las sesiones de `TRABAJO-REMOTO` abran en
+vez de fallar se crearon 7 carpetas **vacías** (sin repo ni commits):
+`infraestructura-ia-openrouter`, `exogena-automatizacion`,
+`Automatización de Procesos contables`, `claudio-n8n-workflow-builder`,
+`curo-data.science-4-bussiness/forecasting-ventas`, `demanda-mama` y
+`~/.local/share/hermes/cache/scratch`.
+
 **4 ter. Remotos migrados a SSH.** Todos los `origin` que eran HTTPS
 pasaron a `git@github.com:` (`sdd`, `hermes-contador-skills`, `thascont`,
 `NIM-Models-Speed_Test`, `app-contador-drpn` y el clon de `F:` de `sdd`).

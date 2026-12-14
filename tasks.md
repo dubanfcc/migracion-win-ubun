@@ -36,9 +36,10 @@ cerrar una tarea, marcar aquí y actualizar `PLAN.md` si cambia el estado.
 - [x] Chrome Sync (marcadores/contraseñas)
 - [x] Extensiones VS Code: 49 instaladas; las 4 restantes descartadas por el
       usuario (no se necesitan)
-- [ ] Revisar rutas Windows residuales en DeepAI/OpenCode/OBS/Antigravity
-- [ ] Verificar en dry-run/apply `sincronizar-sesiones-opencode.py` y
-      `reparar-rutas-deepai.py`
+- [x] Rutas Windows residuales: DeepAI `statev2.sqlite` 0 reemplazos;
+      OBS/Antigravity solo en logs históricos
+- [x] `sincronizar-sesiones-opencode.py --apply`: 485 filas (452 + 33),
+      0 rutas Windows y `quick_check` ok; DeepAI 0 reemplazos
 - [x] OBS: rutas de grabación en `/mnt/Datos/grabaciones-obs` y plugins
       instalados
 

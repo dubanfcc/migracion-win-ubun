@@ -320,7 +320,8 @@ dumps de rescate.
 - [x] Chrome Sync/re-login y marcadores/contraseñas (resuelto 14-dic).
 - [x] Dependencias de Rmind recreadas (`node_modules`, `local.properties`).
 - [ ] Dependencias del resto de proyectos activos (landings, sdd, motico, rmind-studio).
-- [ ] Revisar rutas Windows residuales (DeepAI, OpenCode, OBS, Antigravity).
+- [x] Rutas Windows residuales: DeepAI 0 reemplazos; OBS/Antigravity solo en logs.
+- [x] `sincronizar-sesiones-opencode.py --apply`: 485 filas, 0 rutas Windows.
 - [x] zram 6 GB (zstd, prioridad 100) + swappiness 180 + page-cluster 0.
 - [ ] Revisar swapfile 4 GB (2,9 GB usados); ampliar solo si zram se llena.
 - [x] Grupos `kvm`/`input` verificados (14-dic).

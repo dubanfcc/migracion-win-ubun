@@ -38,8 +38,18 @@ MAPS = [
     ("F:/escritorio/TRABAJO-REMOTO/", f"{PROY}/TRABAJO-REMOTO/"),
     ("F:/escritorio/", f"{PROY}/"),
     ("F:/documentos/", f"{HOME}/Documentos/"),
+    # Carpetas temporales de agentes (OpenCode/Hermes en Windows).
+    ("F:/AppData/Local/", f"{HOME}/.local/share/"),
+    ("C:/Users/hxc/AppData/Local/", f"{HOME}/.local/share/"),
     ("F:/", f"{PROY}/"),
+    # Raices de trabajo temporales de Windows: no tienen equivalente (la
+    # carpeta /tmp de Linux es efimera). Apuntan a ~/proyectos para que
+    # OpenCode las agrupe en el proyecto de trabajo, donde si abren.
+    ("C:/tmp/", f"{PROY}/"),
+    ("C:/tmp", f"{PROY}"),
+    ("C:/Users/hxc/AppData/Local", f"{HOME}/.local/share"),
     ("C:/Users/hxc/", f"{HOME}/"),
+    ("C:/Users/hxc", f"{HOME}"),
 ]
 
 # (tabla, columna)
@@ -99,16 +109,14 @@ def aplicar(cur, cambios):
     return total
 
 
-def resumen(cur):
+def resumen(cur, cambios):
     print("\n-- Estado por tabla --")
     for table, col in FIELDS:
         if not table_exists(cur, table):
             continue
         tot = cur.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
-        win = cur.execute(
-            f"SELECT COUNT(*) FROM {table} WHERE {col} LIKE 'F:/%' "
-            f"OR {col} LIKE 'F:%' OR {col} LIKE 'C:/%' OR {col} LIKE 'C:%'"
-        ).fetchone()[0]
+        # Mismo criterio que plan(): una ruta cuenta solo si to_linux la traduce.
+        win = sum(n for t, c, _, _, n in cambios if (t, c) == (table, col))
         print(f"  {table}.{col}: total={tot}  con_ruta_windows={win}")
 
 
@@ -125,9 +133,9 @@ def main():
     cur = con.cursor()
     print(f"BD: {args.db}")
     print(f"Modo: {'APLICAR' if args.apply else 'DRY-RUN (no escribe)'}")
-    resumen(cur)
 
     cambios = plan(cur)
+    resumen(cur, cambios)
     if not cambios:
         print("\nNada que remapear: todas las rutas ya son de Linux.")
         con.close()
@@ -157,11 +165,9 @@ def main():
             n = aplicar(cur, cambios)
         print(f"Actualizadas {n} filas.")
 
-        resumen(cur)
-        huerfanos = cur.execute(
-            "SELECT COUNT(*) FROM session WHERE directory LIKE 'F:/%' "
-            "OR directory LIKE 'C:%' OR directory LIKE 'C:/%'"
-        ).fetchone()[0]
+        restantes = plan(cur)
+        resumen(cur, restantes)
+        huerfanos = sum(n for t, _, _, _, n in restantes if t == "session")
         print(f"\nSesiones (v1) que siguen con ruta Windows: {huerfanos}")
         print("Reabre OpenCode para que refresque la lista de sesiones.")
     else:
