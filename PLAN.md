@@ -730,6 +730,9 @@ faltaban en `MAPS`). Resultado: **0 rutas Windows** en `session`,
 `opencode.db-antessync-20261214-030249` (estado previo a todo) y
 `-030407` (antes del segundo pase).
 
+Verificado en la UI el 2026-12-14: las sesiones «Ubicación del proyecto» e
+«informe-financiero» (proyecto-contabilidad) abren y conservan el historial.
+
 Cuatro filas siguen apuntando a proyectos borrados
 (`archivos-para-inicio-projectos-copiar-pegar` ×3, worktree
 `iridescent-print` ×1). Para que las sesiones de `TRABAJO-REMOTO` abran en
