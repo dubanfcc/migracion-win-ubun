@@ -18,10 +18,10 @@
 
 ### Disco 0 — SSD M.2 (~500 GB)
 
-- `C:\` (~292 GB): Windows 10 y programas. Solo ~18,8 GB libres. **No tocar.**
-- `F:\` (~184 GB, NTFS cifrado con BitLocker/cifrado de dispositivo):
-  carpetas de usuario y proyectos. Estado actual: **50,9 GB usados /
-  133,0 GB libres** (medido tras mover los emuladores). Contenido:
+- `C:\` (~292 GB): Windows 10 y programas. **251 GB usados / 42 GB libres**
+  (medido 2026-12-14). **No tocar.**
+- `F:\` (~64 GB, NTFS): carpetas de usuario y proyectos. **52 GB usados /
+  13 GB libres** (medido 2026-12-14, tras encoger 120 GB para Ubuntu). Contenido:
   - `escritorio` (proyectos): 45,7 GB
     - `revelaciones-mentales`: 22,1 GB
     - `TRABAJO-REMOTO`: 9,4 GB
@@ -848,6 +848,11 @@ UHD 620, SSD 500 GB + HDD 1 TB):
   mano la clave BitLocker, el arranque puede volver a Windows Boot Manager
   y se re-eligiendo Ubuntu con F12/efibootmgr). Si algo falla en el upgrade,
   Ubuntu queda intacto y puede rescatar archivos de `C:` (NTFS).
+
+**Estado 2026-12-14**: TPM 2.0 presente (`/sys/class/tpm/tpm0`) y Secure Boot
+habilitado → requisitos duros cumplidos. `C:` tiene 42 GB libres (86 % usado)
+y quedan 4,7 GB en `C:\$Windows.~WS` (restos de la descarga del upgrade) más
+`$WINDOWS.~BT` vacío; el Liberador de espacio los borra y deja ~46 GB.
 - Alternativa descartada pero valida si se odia reiniciar/sincronizar:
   **Win11 + WSL2** (codigo en Ubuntu-WSL, Photoshop/CapCut en el mismo
   arranque). Se descarta como plan principal porque el emulador Android en
@@ -1012,10 +1017,11 @@ no instalado). Vía limpia pendiente si se quisiera: `fdinfo` +
 | Autostart usuario | `web-fondo.desktop` (fondo Artificial Analysis) y `omniroute.desktop` |
 | Dock | `ubuntu-dock` DESHABILITADA; posición de `dash-to-dock` = `LEFT` |
 | Snaps | 14 (Firefox, snap-store, firmware-updater, gtk-common-themes, icon-theme-papirus, mesa-2404, gnome-46-2404…) |
-| `ufw` | Desactivado |
+| `ufw` | **Activado** (verificado 2026-12-14; el firewall está `active` + `enabled`) |
 
 ### 14.7 Pendiente derivado de esta sección
 
 - Relogin para activar el parche de GPU de `vitals widget`.
-- Decidir si se activa `ufw`.
+- Decidir si se activa `ufw`: ya está activo y habilitado; falta revisar que no
+  bloquee `adb`/emulador, mDNS ni el servidor local de Expo.
 - Decidir GPU real vía `fdinfo` (sin root) o dejar la aproximación actual.
