@@ -64,7 +64,7 @@ Presupuesto estimado (primeros 6 meses):
 | Concepto | Espacio |
 |---|---|
 | Ubuntu 26.04 + actualizaciones, kernels, snaps | ~20 GB |
-| Swapfile (8 GB, con zram) | 8 GB |
+| Swapfile (4 GB, con zram 6 GB) | 4 GB |
 | Chrome: perfil, caché, extensiones | ~6 GB |
 | VS Code + extensiones | ~4 GB |
 | DeepAI / OpenCode / Hermes / Node / Python | ~6 GB |
@@ -74,7 +74,7 @@ Presupuesto estimado (primeros 6 meses):
 | OBS + alternativas creativas + códecs | ~8 GB |
 | Proyectos de código activos (sin copiar `node_modules`) | ~15 GB |
 | Cachés, logs, `/var`, temporales | ~8 GB |
-| **Total esperado** | **~108 GB** |
+| **Total esperado** | **~104 GB** |
 
 70 GB quedaría corto en pocos meses. 120 GB deja margen razonable.
 
@@ -197,7 +197,8 @@ automontaje antes de montar por `fstab`.
 - Modo manual en el instalador.
 - Crear `/` (ext4) **solo** en el espacio libre no asignado del SSD M.2.
 - Montar la EFI existente en `/boot/efi` **sin formatearla**.
-- Sin partición swap separada: swapfile de 8 GB dentro de Ubuntu.
+- Sin partición swap separada: swapfile dentro de Ubuntu (planeado 8 GB;
+  instalado 4 GB + zram 6 GB, ver §8).
 - Doble verificación del disco destino antes de confirmar.
 
 ## 8. Post-instalación en Ubuntu
@@ -207,8 +208,9 @@ automontaje antes de montar por `fstab`.
   **Hecho (14-dic)**: usuario en `kvm,input`, `/dev/kvm` accesible (ACL) y
   AVD `rmind_api35` creado y probado (web + nativa). Detalle en
   `Migracion/PLAN-RMIND-UBUNTU-EMULADOR.md`.
-- zram (`systemd-zram-generator`) + swappiness ~180. **Pendiente**: zram no
-  cargado y swappiness=60; swap actual `/swap.img` 4 GB (2,5 GB usados).
+- zram: **Hecho (14-dic)**: `/dev/zram0` 6 GB zstd, prioridad 100,
+  `vm.swappiness=180`, `vm.page-cluster=0`. Swapfile `/swap.img` 4 GB queda
+  como desbordamiento frío (2,9 GB usados).
 - OBS: perfiles con `FilePath`/`RecFilePath` en `/mnt/Datos/grabaciones-obs`
   y plugins instalados. **Hecho (14-dic)**.
 - Chrome: activar "Ahorro de memoria" (50 pestañas en 16 GB de RAM).
@@ -483,7 +485,7 @@ Comprobado en el sistema real (no solo en el plan):
 | Ubuntu / disco | 26.04 · `/` 118 GB, 44 GB libres |
 | Montajes | `/mnt/Datos` (D:) y `/mnt/Escritorio-F` (F:) ntfs3 rw |
 | KVM | usuario en grupos `kvm,input`; `/dev/kvm` accesible; AVD `rmind_api35` creado y probado |
-| zram / swap | zram no cargado · `/swap.img` 4 GB (2,5 GB usados) · swappiness 60 |
+| zram / swap | zram 6 GB zstd activo (prio 100) · swapfile 4 GB (2,9 GB usados) · swappiness 180 |
 | Java | OpenJDK 17 en `~/opt/jdk-17` |
 | Android | SDK mínimo (platform 35/36) · AVD `rmind_api35` · APK debug generado |
 | Node / Python / Git | 22.24.0 / 3.14.4 / 2.53.0 |

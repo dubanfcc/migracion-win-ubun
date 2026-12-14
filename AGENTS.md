@@ -40,7 +40,7 @@ de solo lectura antes de proponer cambios.
   `/mnt/Escritorio-F`, ambas ntfs3 rw.
 - KVM: usuario en `kvm,input`; AVD `rmind_api35` creado y probado (web + nativa).
 - Android: SDK mínimo en `~/Android/Sdk`; Rmind con `node_modules` y APK debug.
-- zram no cargado; swap 4 GB; swappiness 60.
+- zram 6 GB (zstd, prio 100) activo; swapfile 4 GB; swappiness 180.
 - Docker no instalado y sin modelos de IA locales; Java 17 en `~/opt/jdk-17`.
 - Windows queda para Photoshop/CapCut; el desarrollo vive en Ubuntu.
 
