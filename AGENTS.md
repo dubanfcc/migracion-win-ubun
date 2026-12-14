@@ -38,9 +38,10 @@ de solo lectura antes de proponer cambios.
 
 - Ubuntu 26.04, `/` ext4 118 GB; `D:` en `/mnt/Datos` y `F:` en
   `/mnt/Escritorio-F`, ambas ntfs3 rw.
-- KVM: usuario en `kvm,input`; falta crear/probar AVD.
+- KVM: usuario en `kvm,input`; AVD `rmind_api35` creado y probado (web + nativa).
+- Android: SDK mínimo en `~/Android/Sdk`; Rmind con `node_modules` y APK debug.
 - zram no cargado; swap 4 GB; swappiness 60.
-- Docker no instalado; Java 17 en `~/opt/jdk-17`.
+- Docker no instalado y sin modelos de IA locales; Java 17 en `~/opt/jdk-17`.
 - Windows queda para Photoshop/CapCut; el desarrollo vive en Ubuntu.
 
 ## Reglas duras

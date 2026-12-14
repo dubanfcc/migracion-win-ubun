@@ -78,8 +78,8 @@ Presupuesto estimado (primeros 6 meses):
 
 70 GB quedaría corto en pocos meses. 120 GB deja margen razonable.
 
-> Pendiente de confirmar: si se usarán Docker o modelos de IA locales,
-> sumar 30–60 GB y subir el objetivo a ~150 GB.
+> Cerrado 14-dic: no se usarán Docker ni modelos de IA locales; el objetivo
+> se mantiene en 120 GB.
 
 ### Cómo conseguir los 120 GB desde F:
 
@@ -204,10 +204,13 @@ automontaje antes de montar por `fstab`.
 
 - KVM: `qemu-kvm`, `libvirt-daemon-system`; usuario en grupos `kvm` e
   `input`; regla udev para `/dev/kvm`; AVDs x86_64 con aceleración.
-  **Hecho (14-dic)**: usuario en `kvm,input` y `/dev/kvm` accesible (ACL);
-  queda crear/probar el AVD (`Migracion/PLAN-RMIND-UBUNTU-EMULADOR.md`).
+  **Hecho (14-dic)**: usuario en `kvm,input`, `/dev/kvm` accesible (ACL) y
+  AVD `rmind_api35` creado y probado (web + nativa). Detalle en
+  `Migracion/PLAN-RMIND-UBUNTU-EMULADOR.md`.
 - zram (`systemd-zram-generator`) + swappiness ~180. **Pendiente**: zram no
-  cargado y swappiness=60; swap actual `/swap.img` 4 GB (2,3 GB usados).
+  cargado y swappiness=60; swap actual `/swap.img` 4 GB (2,5 GB usados).
+- OBS: perfiles con `FilePath`/`RecFilePath` en `/mnt/Datos/grabaciones-obs`
+  y plugins instalados. **Hecho (14-dic)**.
 - Chrome: activar "Ahorro de memoria" (50 pestañas en 16 GB de RAM).
 - Limpieza periódica: kernels viejos, `journalctl --vacuum`, cachés.
 - BitLocker nunca estuvo activo (§5.2): no hay nada que re-cifrar en `F:\`.
@@ -218,9 +221,8 @@ automontaje antes de montar por `fstab`.
    archivo (`revelaciones-mentales` 22,1 GB, `TRABAJO-REMOTO`, `motico`,
    `OBS-stream-twitch`) solo para decidir qué código se copia a Ubuntu;
    ya no es requisito de espacio (F: tiene 133 GB libres).
-2. Docker: **cerrado de facto** el 14-dic: no instalado y sin uso previsto por
-   ahora. Queda abierto solo el apartado de modelos de IA locales (si se usan:
-   objetivo 150 GB, ver sección 4).
+2. Docker y modelos de IA locales: **cerrado el 14-dic**: no se instala
+   Docker y no se usan modelos locales; el objetivo de disco sigue en 120 GB.
 
 ## 10. Migración de datos y configuración Windows → Ubuntu
 
@@ -480,12 +482,13 @@ Comprobado en el sistema real (no solo en el plan):
 |---|---|
 | Ubuntu / disco | 26.04 · `/` 118 GB, 44 GB libres |
 | Montajes | `/mnt/Datos` (D:) y `/mnt/Escritorio-F` (F:) ntfs3 rw |
-| KVM | usuario en grupos `kvm,input`; `/dev/kvm` accesible; AVD sin probar |
-| zram / swap | zram no cargado · `/swap.img` 4 GB (2,3 GB usados) · swappiness 60 |
+| KVM | usuario en grupos `kvm,input`; `/dev/kvm` accesible; AVD `rmind_api35` creado y probado |
+| zram / swap | zram no cargado · `/swap.img` 4 GB (2,5 GB usados) · swappiness 60 |
 | Java | OpenJDK 17 en `~/opt/jdk-17` |
+| Android | SDK mínimo (platform 35/36) · AVD `rmind_api35` · APK debug generado |
 | Node / Python / Git | 22.24.0 / 3.14.4 / 2.53.0 |
 | VS Code | 1.150.0 · 49 extensiones |
-| Docker | no instalado (decisión de facto: sin Docker por ahora) |
+| Docker / IA local | no instalado · sin modelos locales (decisión 14-dic) |
 | `~/proyectos` | 19 GB |
 | `D:\Migracion-Ubuntu` | carpetas 01–10 + LEEME + scripts, intacta |
 

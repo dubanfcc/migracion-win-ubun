@@ -27,7 +27,7 @@ repetible paso a paso (sección 12).
 | Endurecimiento del script restore | ✅ probado en dry-run, desplegado en D: |
 | Incidente re-ejecución script viejo | ⚠️ contenido; db de sesiones dic perdida (§8) |
 | Repo git + push GitHub | ✅ `55cf890` en `dubanfcc/migracion-win-ubun` |
-| Post-instalación §8 (zram, KVM grupos, etc.) | ⚠️ parcial (§10) |
+| Post-instalación §8 (zram, KVM grupos, Android) | ⚠️ parcial: KVM y Android hechos; zram/swap pendientes (§10) |
 | Actualización Windows → Win11 | 📋 pendiente (PLAN §12) |
 
 ---
@@ -240,18 +240,19 @@ main cambia por debajo.
 | VS Code | 1.150.0 · 49 extensiones instaladas |
 | OpenCode | v2.5.1 · config/datos en rutas XDG |
 | Chrome | 159.0.8154.58 · perfil propio con Chrome Sync (marcadores/contraseñas ok) |
-| OBS | 33.0.2 · config en `~/.config/obs-studio` |
+| OBS | 33.0.2 · rutas de grabación en `/mnt/Datos/grabaciones-obs` · plugins ok |
 | Node / npm / Python / Git | v22.24.0 / 10.9.9 / 3.14.4 / 2.53.0 |
 | Java | OpenJDK 17 en `~/opt/jdk-17` |
+| Android | SDK mínimo + AVD `rmind_api35` · pruebas web y nativa hechas |
 | OmniRoute | 3.8.50 (npm global) · datos en `~/.omniroute` |
 | Hermes | **Retirado**: desinstalado desde Windows (dic-2026), ya no se usa ni se reinstala; queda solo el dir local histórico `~/.hermes` |
 | Antigravity/DeepAI | dirs presentes (`~/.gemini`, `~/.config/Antigravity`) |
 | `D:` montado | `/mnt/Datos` ntfs3 rw uid=1000 ✅ |
 | `~/proyectos` | ~19 GB (código activo sin regenerables) |
-| Swap | ⚠️ `/swap.img` 4 GB (2,3 GB usados); swappiness 60 |
+| Swap | ⚠️ `/swap.img` 4 GB (2,5 GB usados); swappiness 60 |
 | zram | ⚠️ no cargado (planeado §8: `systemd-zram-generator`, swappiness ~180) |
-| KVM | ✅ usuario en grupos `kvm,input`; `/dev/kvm` accesible; AVD sin probar |
-| Docker | no instalado (decisión de facto: sin Docker por ahora) |
+| KVM | ✅ usuario en grupos `kvm,input`; `/dev/kvm` accesible; AVD probado |
+| Docker / IA local | sin Docker y sin modelos locales (decisión 14-dic) |
 
 ## 11. Análisis: qué funcionó, qué falló, riesgos
 
@@ -270,8 +271,8 @@ como recuperación de settings; git como sincronizador entre SOs.
   descartó).
 - Ejecución sin verificación de ruta/script (error humano) amplificó
   todo lo anterior.
-- Post-instalación §8 quedó parcial: swap/zram y grupos KVM sin aplicar,
-  con swap al 92 % bajo carga (Chrome+VS Code+agentes).
+- Post-instalación §8 quedó parcial: swap/zram sin aplicar (KVM resuelto el
+  14-dic; sigue swap al 92 % bajo carga con Chrome+VS Code+agentes).
 
 **Riesgos abiertos:** secretos solo en `.env`/`auth.json` locales (bien,
 nunca al repo); dumps de rescate con texto de sesiones fuera de git a
@@ -314,15 +315,17 @@ dumps de rescate.
 
 ## 13. Pendientes (checklist)
 
-- [ ] Instalar 4 extensiones VS Code faltantes (o aceptar Settings Sync).
+- [x] Extensiones VS Code: 49 instaladas; las 4 restantes descartadas (no se necesitan).
 - [x] Chrome Sync/re-login y marcadores/contraseñas (resuelto 14-dic).
-- [ ] Recrear dependencias por proyecto activo (`node_modules`, `.venv`, builds).
+- [x] Dependencias de Rmind recreadas (`node_modules`, `local.properties`).
+- [ ] Dependencias del resto de proyectos activos (landings, sdd, motico, rmind-studio).
 - [ ] Revisar rutas Windows residuales (DeepAI, OpenCode, OBS, Antigravity).
-- [ ] zram + swappiness ~180; revisar swap 4 GB (2,3 GB en uso).
+- [ ] zram + swappiness ~180; revisar swap 4 GB (2,5 GB en uso).
 - [x] Grupos `kvm`/`input` verificados (14-dic).
-- [ ] Probar AVD con KVM.
+- [x] AVD `rmind_api35` creado y probado (web + nativa).
 - [x] Docker: sin Docker por ahora (decisión 14-dic).
-- [ ] Decidir modelos de IA locales (si se usan: objetivo 150 GB).
+- [x] Modelos de IA locales: no se usan (decisión 14-dic).
+- [x] Bare puentes `motico-app.git` y `rmind-studio.git` creados.
 - [ ] Windows → Win11 cuando `C:` tenga >40 GB libres y Ubuntu lleve
       ~1 semana de uso real; verificar TPM/PTT con PC Health Check.
 - [ ] Limpieza periódica: kernels viejos, `journalctl --vacuum`, cachés.

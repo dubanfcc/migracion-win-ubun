@@ -34,13 +34,13 @@ cerrar una tarea, marcar aquí y actualizar `PLAN.md` si cambia el estado.
 - [x] Dedup ext4 clase A (~13 GB liberados)
 - [x] Reconciliación por contenido de copias Windows/Ubuntu
 - [x] Chrome Sync (marcadores/contraseñas)
-- [ ] 4 extensiones VS Code faltantes (`blackboxapp.blackbox`,
-      `blackboxapp.blackboxagent`, `codeium.codeium`,
-      `rooveterinaryinc.roo-cline`)
+- [x] Extensiones VS Code: 49 instaladas; las 4 restantes descartadas por el
+      usuario (no se necesitan)
 - [ ] Revisar rutas Windows residuales en DeepAI/OpenCode/OBS/Antigravity
 - [ ] Verificar en dry-run/apply `sincronizar-sesiones-opencode.py` y
       `reparar-rutas-deepai.py`
-- [ ] Ajustar OBS a `/mnt/Datos/grabaciones-obs` y reinstalar plugins
+- [x] OBS: rutas de grabación en `/mnt/Datos/grabaciones-obs` y plugins
+      instalados
 
 ## Repo y documentación
 
@@ -59,10 +59,10 @@ cerrar una tarea, marcar aquí y actualizar `PLAN.md` si cambia el estado.
 - [x] KVM: usuario en grupos `kvm,input`
 - [x] Java 17 (`~/opt/jdk-17`)
 - [ ] zram (`systemd-zram-generator`) + swappiness ~180
-- [ ] Revisar swap: 4 GB (2,3 GB usados); el plan pedía 8 GB
+- [ ] Revisar swap: 4 GB (2,5 GB usados); el plan pedía 8 GB
 - [ ] Limpieza periódica: kernels viejos, `journalctl --vacuum`, cachés
 - [x] Docker: sin Docker por ahora
-- [ ] Decidir modelos de IA locales (si sí: objetivo 150 GB)
+- [x] Modelos de IA locales: no se usan (decisión 14-dic)
 
 ## Escritorio GNOME (14-dic-2026)
 
@@ -89,14 +89,16 @@ Detalle y evidencias: [`PLAN.md`](PLAN.md) §14.
 
 ## Proyectos y Android
 
-- [ ] Recrear dependencias por proyecto (`node_modules`, `.venv`, builds)
-- [ ] Crear bare puentes `D:\Repositorios\motico-app.git` y
-      `D:\Repositorios\rmind-studio.git`
-- [ ] Android SDK mínimo (`cmdline-tools`, platform 35, emulator)
-- [ ] Crear AVD `rmind_api35`
-- [ ] `npm ci` + `android/local.properties` en Rmind
-- [ ] Prueba web-first (`npx expo start --web --port 8082`)
-- [ ] Prueba nativa en emulador KVM
+- [x] Rmind: dependencias recreadas (`node_modules` 2,7 GB) y
+      `android/local.properties`
+- [ ] Dependencias del resto de proyectos activos (landings, sdd, motico,
+      rmind-studio)
+- [x] Bare puentes `D:\Repositorios\motico-app.git` y
+      `D:\Repositorios\rmind-studio.git` creados
+- [x] Android SDK mínimo (`cmdline-tools`, platforms 35/36, emulator)
+- [x] AVD `rmind_api35` creado
+- [x] Prueba web-first (`expo start --web`)
+- [x] Prueba nativa en emulador KVM (APK debug generado)
 
 Detalle Android: [`Migracion/PLAN-RMIND-UBUNTU-EMULADOR.md`](Migracion/PLAN-RMIND-UBUNTU-EMULADOR.md).
 

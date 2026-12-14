@@ -8,6 +8,9 @@
 > Decisión vigente (2026-12-13, sesión `tema-win11`): **Android Studio no se instala**.
 > El emulador va por cmdline-tools mínimo. Si esa decisión cambia, la fase 2 se sustituye
 > por la instalación de Android Studio en `/opt`.
+>
+> Estado 2026-12-14: fases 1–5 ejecutadas (Java 17, SDK mínimo, AVD
+> `rmind_api35`, `npm ci`, pruebas web y nativa). Se conserva como runbook.
 
 ## 1. Estado verificado en esta máquina (2026-12-13)
 
