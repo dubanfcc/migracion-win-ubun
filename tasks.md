@@ -42,6 +42,9 @@ cerrar una tarea, marcar aquí y actualizar `PLAN.md` si cambia el estado.
       0 rutas Windows y `quick_check` ok; DeepAI 0 reemplazos
 - [x] OBS: rutas de grabación en `/mnt/Datos/grabaciones-obs` y plugins
       instalados
+- [ ] Respaldos `opencode.db-antessync-*`: 1,3 GB (2 × 646 MB) en
+      `~/.local/share/opencode/backups/`. Conservar `-030249` (rollback
+      completo); borrar `-030407` (intermedio). No hay rotación automática
 
 ## Repo y documentación
 

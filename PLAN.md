@@ -730,6 +730,27 @@ faltaban en `MAPS`). Resultado: **0 rutas Windows** en `session`,
 `opencode.db-antessync-20261214-030249` (estado previo a todo) y
 `-030407` (antes del segundo pase).
 
+**Gestión de los respaldos** (646 MB cada uno, **1,3 GB en total** con
+`/` al 63 %). Los escribe el propio script con la API `backup` de sqlite3,
+así que cada `--apply` añade uno nuevo y **nada los rota**: hay que
+borrarlos a mano.
+
+| Archivo | Qué contiene | Rollback fiel |
+|---|---|---|
+| `-030249` | BD intacta al llegar de Windows | ✅ deshace todo |
+| `-030407` | tras el pase de 452 filas | ❌ no deshace las 33 ni las 19 filas de Hermes |
+
+- **Conservar** `-030249` hasta cerrar la migración; es el único rollback
+  completo.
+- **Se puede borrar** `-030407`: es intermedio y su rollback es parcial.
+- Rollback real (a BD antigua, solo con OpenCode cerrado):
+  `cp ~/.local/share/opencode/backups/opencode.db-antessync-20261214-030249
+  ~/.local/share/opencode/opencode.db` y luego **borrar
+  `opencode.db-wal` y `opencode.db-shm`**: un WAL viejo aplicado sobre la
+  BD restaurada la corrompe.
+- No hay lazo automático de limpieza; si se añade, que conserve el más
+  antiguo y el más reciente.
+
 Verificado en la UI el 2026-12-14: las sesiones «Ubicación del proyecto» e
 «informe-financiero» (proyecto-contabilidad) abren y conservan el historial.
 
