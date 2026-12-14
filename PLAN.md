@@ -988,8 +988,11 @@ fracción del tiempo). Sustituido por medición real sin root vía
 `/proc/<pid>/fdinfo`: `drm-engine-<motor>: <ns busy>` por `drm-client-id`
 (delta busy / delta wall del motor más ocupado, como `intel_gpu_top`),
 con la fórmula de frecuencia como fallback. Verificado con `gjs`
-(0 % → 13 %, 13 %) y recargando la extensión sin cerrar sesión; backup
-en `gpu.js.bak-freq-20261214`.
+(lecturas reales 13–27 %; coste estable 1–2 ms por lectura tras cachear
+los fd drm conocidos — escaneo completo de `/proc` solo al inicio y cada
+~5 min). Ojo: disable/enable **no** recarga el módulo JS cacheado por
+GJS en el proceso shell; cada cambio de la extensión exige relogin.
+Backup en `gpu.js.bak-freq-20261214`.
 
 ### 14.5 Tema de iconos y aviso «Missing theme snaps»
 
