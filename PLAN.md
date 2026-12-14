@@ -162,6 +162,22 @@ compartir el HDD entre ambos sistemas.
    El HDD soporta sin problema bitrates típicos de 1080p/4K
    (límite real ~80–140 MB/s); evitar descargas grandes mientras se graba.
 
+### Montaje fijo de F: (M.2 «Prog-Proy-Cod-Escr») en /mnt/Escritorio-F
+
+Partición `/dev/nvme0n1p5` (63,9 GB, NTFS, etiqueta «M.2 Prog-Proy-Cod-Escr»,
+UUID `A27B6D6F638F`). En Windows es `F:\escritorio\...` (proyectos clase A,
+§11). Montaje fijo (antes solo automontaba en `/run/media/hxc/...`, ruta
+variable):
+
+```
+UUID=A27B6D6F638F  /mnt/Escritorio-F  ntfs3  defaults,noatime,nofail,uid=1000,gid=1000  0  0
+```
+
+Mismas condiciones que D: (Fast Startup desactivado, no hibernar Windows y
+escribir luego desde Linux). **No montar la misma partición RW en dos
+puntos a la vez** (`/run/media/...` y `/mnt/Escritorio-F`): desmontar el
+automontaje antes de montar por `fstab`.
+
 ### Condiciones y límites del HDD compartido
 
 - Fast Startup desactivado (sección 5, paso 4): si no, Ubuntu monta el
@@ -334,6 +350,258 @@ Linux:
 - Regla: nunca editar la misma copia del proyecto en ambos SO sin
   sincronizar antes (commit/push o rsync de fuentes excluyendo lo
   regenerable), para no divergir.
+
+### Registro de rutas por proyecto — CONFIRMADO 13-dic-2026
+
+> Clases A/B confirmadas por el usuario. Son la referencia para reconciliar
+> y deduplicar; cualquier cambio de clase se anota aquí con fecha.
+
+Cada proyecto tiene **una sola copia canónica**; la duplicidad se elimina
+tras verificarla (git limpio y ningún fichero único en el lado a borrar).
+
+- **Clase A — canónica en la ruta Windows (NTFS):** documentos, Excel y
+  proyectos que dependen de herramientas Windows. Existen solo en NTFS y
+  se trabajan desde ambos SO sobre la misma carpeta (montaje fijo en
+  Linux en `/mnt/Escritorio-F/escritorio`, UUID `A27B6D6F638F`, §6).
+  **Sin copia en ext4.**
+- **Clase B — canónica en ext4 (`~/proyectos/...`):** desarrollo activo
+  (Node, Python, builds). La copia en NTFS es un **clon git** sincronizado
+  por commits contra un repo *bare* puente en `D:\Repositorios\<nombre>.git`
+  (visible en Linux como `/mnt/Datos/Repositorios/`, aún por crear). Ritual
+  al cambiar de SO: commit + push al *bare* antes de apagar; pull al
+  arrancar el otro SO antes de tocar el proyecto. Finales de línea:
+  `.gitattributes` con `eol=lf` en el repo (evita diffs fantasma CRLF/LF).
+
+**Criterio aplicado:** A = documental o depende de programas Windows
+(Office/Excel, OBS, NIM/NVIDIA, cursos, material inactivo) y no necesita
+build en Linux; B = desarrollo activo que se compila/ejecuta en Ubuntu.
+A/B no indica si hay git: `proyecto-contabilidad` y `TRABAJO-REMOTO` son
+A y conservan sus repositorios; simplemente no se clonan a ext4.
+
+#### Clase A — copia única en NTFS (se trabaja desde ambos SO)
+
+Ruta Linux = `/mnt/Escritorio-F/escritorio/<misma ruta que en F:>`.
+
+| Proyecto | Ruta canónica (Windows) | Nota |
+|---|---|---|
+| `proyecto-contabilidad` | `F:\escritorio\TRABAJO-REMOTO\proyecto-contabilidad` | **Decisión del usuario**: se usa Excel; ambos SO sobre la misma carpeta. Conserva repo git (`app-contador-drpn`, rama `dev-app`). |
+| `TRABAJO-REMOTO` (repo paraguas) | `F:\escritorio\TRABAJO-REMOTO` | Solo documentos: `AGENTS.md`, `career-strategy-steps`, `docs`, `cursos-terminados`, `imagenes-linkedin`, `lanzadores`. Repo sin remoto; no se usa para sincronizar. |
+| `TRABAJO-REMOTO\NIM-Models-Speed_Test` | `F:\escritorio\TRABAJO-REMOTO\NIM-Models-Speed_Test` | Benchmark puntual; su `.venv` es de Windows (`Scripts\python`). Repo con remoto GitHub. |
+| `TRABAJO-REMOTO\cursos-terminados\...\forecasting-ventas` | `F:\escritorio\TRABAJO-REMOTO\cursos-terminados\curo-data.science-4-bussiness\forecasting-ventas` | Proyecto de curso (repo sin remoto). |
+| `TRABAJO-REMOTO\archivos...\claudio-n8n-workflow-builder` (`n8n-mcp`, `n8n-skills`) | `F:\escritorio\TRABAJO-REMOTO\archivos-para-inicio-projectos-copiar-pegar\...` | Clones de referencia de GitHub; recuperables con `git clone`. |
+| `1-PROYECTOS-VSCODE\archivos-para-inicio-projectos-copiar-pegar`, `colores-pallette` | `F:\escritorio\1-PROYECTOS-VSCODE\...` | Plantillas/paleta; sin build. |
+| `CURSO HIJO` | `F:\escritorio\CURSO HIJO` | Material de curso inactivo desde 2025; su `node_modules` solo existe en Windows. |
+| `EMPRENDIMIENTOS` | `F:\escritorio\EMPRENDIMIENTOS` | Prácticamente vacío (`MEGAOFERTAS-web` sin contenido). |
+| `OBS-stream-twitch` | `F:\escritorio\OBS-stream-twitch` | Assets/plugins de OBS (4,9 GB); no compila. |
+| `n8n` | `F:\escritorio\n8n` | Workflows, configs y docker-compose; incluye el clon `self-hosted-ai-starter-kit`. |
+| `demanda-mama` | `F:\escritorio\demanda-mama` | Documentos legales (391 MB); solo lectura/edición. |
+| `revelaciones-mentales` (todo salvo `rmind-app\Rmind` y `rmind-app\rmind-studio`) | `F:\escritorio\revelaciones-mentales` | Assets: imágenes, PSD, CapCut, vídeos, `libros-mente-subconciente`, y `rmind-app\Headspace`/`copia-seguridad` como archivo. |
+| `Fotos-Perfiles`, `capturas`, `videos-ads` | `F:\escritorio\<nombre>` | Assets puros. |
+| `PLAN-COURSERA-upwork` | `F:\escritorio\PLAN-COURSERA-upwork` | Archivo de plan (16 KB), no carpeta. |
+| Sueltos de `F:\escritorio` (`guion.txt`, `chat-Deposito-Petromil.zip`, `Screenshot_*.png`) | `F:\escritorio\<archivo>` | Ya viven solo en F:. |
+
+#### Clase B — máster en ext4, clon git en NTFS
+
+| Proyecto | Ruta canónica (ext4) | Copia Windows | Sincronización |
+|---|---|---|---|
+| `ubuntu-windows` (este repo) | `~/proyectos/1-PROYECTOS-VSCODE/ubuntu-windows` | `F:\escritorio\1-PROYECTOS-VSCODE\ubuntu-windows` | Remoto GitHub `dubanfcc/migracion-win-ubun` (push/pull). Ojo: rescates solo-ext4 en `Migracion/rescate-accidente-2026-12-13/` antes de cualquier borrado. |
+| `mi-fabrica-de-landings` | `~/proyectos/1-PROYECTOS-VSCODE/mi-fabrica-de-landings` | `F:\escritorio\1-PROYECTOS-VSCODE\mi-fabrica-de-landings` | Remoto GitHub `dubanfcc/thascont`. **El clon de Windows se conserva** (se trabaja también desde allí): no borrar; pull/push al cambiar de SO. |
+| `sdd-mi-fabrica-de-landings` | `~/proyectos/1-PROYECTOS-VSCODE/sdd-mi-fabrica-de-landings` | `F:\escritorio\1-PROYECTOS-VSCODE\sdd-mi-fabrica-de-landings` | Remoto GitHub `dubanfcc/sdd-mi-fabrica-de-landings`. **El clon de Windows se conserva**: no borrar; pull/push al cambiar de SO. |
+| `motico-app` | `~/proyectos/motico/motico-app` | `F:\escritorio\motico\motico-app` | **El clon de Windows se conserva** (se trabaja también desde Windows). Sin remoto → bare puente `D:\Repositorios\motico-app.git` (aún no creado). |
+| `Rmind` | `~/proyectos/revelaciones-mentales/rmind-app/Rmind` | `F:\escritorio\revelaciones-mentales\rmind-app\Rmind` | Remoto GitHub `dubanfcc/rmind`. |
+| `rmind-studio` | `~/proyectos/revelaciones-mentales/rmind-app/rmind-studio` | `F:\escritorio\revelaciones-mentales\rmind-app\rmind-studio` | Sin remoto → bare `D:\Repositorios\rmind-studio.git`. |
+
+Condiciones: desactivar el *Fast Startup* de Windows (deja el NTFS
+bloqueado para Linux) y montar las particiones NTFS en puntos fijos
+(`/mnt/Datos` para D: y `/mnt/Escritorio-F` para F:, UUID `A27B6D6F638F`).
+
+#### Puentes bare y `.gitattributes` (ejecutado 14-dic-2026)
+
+- Creada `/mnt/Datos/Repositorios` (`D:\Repositorios`) con dos bare:
+  `motico-app.git` y `rmind-studio.git` (estado de `master` 98d4e03 y
+  263e0c4). En cada repo clon se añadió el remoto **`local`** apuntando al bare;
+  ritual: `git push local <rama>` al terminar y `git pull local <rama>` al llegar.
+  Ojo: `local` no se reescribe por `git push` genérico; usar el nombre explícito.
+- `.gitattributes` añadido y commiteado en los 6 repos de clase B:
+  `* text=auto` (texto guardado en LF aunque se commitee desde Windows),
+  `*.bat/.cmd/.ps1/.sln/.csproj` en `eol=crlf` (herramientas Windows) y
+  binarios (`png jpg pdf xlsx xlsm docx zip mp4 psd wav ttf lnk…`) marcados
+  `binary`. Recién añadido **no reescribe** lo ya versionado: los ficheros con
+  CRLF en el índice pasan a LF cuando se editen y se commiteen.
+  Se eligió `text=auto` y no `eol=lf` forzado para no reescribir de golpe
+  ~190 ficheros de `Rmind` en el primer `git add`.
+- Pushes: `ubuntu-windows` (`cc92a67`) y `Rmind` (`644eaeb`) subidos a GitHub.
+  **Pendiente manual:** `mi-fabrica-de-landings` (`4a0b877`) y
+  `sdd-mi-fabrica-de-landings` (`d38566a`) no pudieron subirse: su `origin` es
+  HTTPS (`github.com/dubanfcc/...`) y no hay `gh`/credencial en terminal.
+  Desde Windows (VS Code, ya autenticado) basta `git push` desde cada carpeta.
+
+**Flow distinto a los demás clase B (decisión 14-dic-2026):**
+`mi-fabrica-de-landings` y `sdd-mi-fabrica-de-landings` se trabajan
+**también directamente desde Windows**, así que su clon NTFS **no es
+desechable**: se conserva y se sincroniza con commit + pull/push al
+remoto GitHub (`thascont`, `sdd-mi-fabrica-de-landings`) en cada cambio
+de SO. Lo que queda canonico en ext4 es el repositorio de referencia; en
+la práctica son dos clones vivos y el remoto es el punto de encuentro.
+
+Consecuencias (documentadas, **nada ejecutado todavía**):
+
+- Las copias ext4 de los proyectos A (espejo del 10-dic) quedan como **no
+  canónicas**: no se borran hasta reconciliar los divergentes y verificar
+  los idénticos (apartado siguiente).
+- Las copias NTFS de los proyectos B **no se borran**: son clones de
+  trabajo; su `node_modules`/`.venv` es de Windows y se regenera.
+- Matiz (14-dic): para `mi-fabrica-de-landings` y `sdd-mi-fabrica-de-landings`
+  el clon NTFS no es "desechable/re-clonable": **es una copia de trabajo
+  activa desde Windows** y debe sincronizarse con pull/push (remoto GitHub),
+  no borrarse. Igual para `motico-app`/`rmind-studio` si se confirma que
+  se trabajan desde Windows sin remoto (entonces bare en `D:\Repositorios`).
+- Para abrir un proyecto A desde Ubuntu: `/mnt/Escritorio-F/escritorio/...`.
+  No crear copias nuevas en `~/proyectos`.
+
+### Verificación 13-dic-2026 (solo lectura — no se ha borrado nada)
+
+`F:` montada fija en `/mnt/Escritorio-F` (UUID `A27B6D6F638F`, §6).
+Todas las carpetas de proyecto existen en ext4 **y** en
+`/mnt/Escritorio-F/escritorio` (en F: además hay `.lnk` y dos JPG, solo
+de Windows; en ext4 hay 5 carpetas vacías que no existen en F:
+`Automatización de Procesos contables`, `claudio-n8n-workflow-builder`,
+`curo-data...` (solo `forecasting-ventas`, también vacía),
+`exogena-automatizacion`, `infraestructura-ia-openrouter`). Estado git por
+subproyecto (`HEAD` + ficheros sin commit):
+
+- **Idénticos en ambos lados** (mismo `HEAD` y mismo nº de sucios):
+  `TRABAJO-REMOTO` (`d4fc0e8`, 23), `rmind-studio` (`482866e`, 17),
+  `mi-fabrica-de-landings` (`fb12c83`, 56), `motico-app` (`2ece7a6`, 8),
+  `sdd-mi-fabrica-de-landings` (`1ae154e`). Copias espejo sin trabajo
+  posterior en ninguno de los dos lados: **0 ficheros exclusivos** y 0
+  distintos en `mi-fabrica-de-landings` (2018 f), `sdd-…` (162),
+  `motico-app` (281) y `rmind-studio` (228).
+- **Divergentes (ya reconciliados por contenido, ver abajo):**
+  - `proyecto-contabilidad`: ext4 `fc36d19` es **ancestro** de F:
+    `d3d6ce2` (= `origin/dev-app`); F: adelanta 4 commits.
+  - `Rmind`: ext4 `6581655` (14-dic, = `origin/master`) adelanta 12
+    commits; F: `7cc6e93` (6-dic) es ancestro.
+  - `ubuntu-windows`: ext4 `6bbdcee` (= `origin/main`) adelanta 5
+    commits; F: `39e4f49` (Initial commit) es ancestro.
+
+Regla: proyecto con `HEAD` distinto entre lados se reconcilia con git
+(`log` comparado, commit/push a un bare) **antes** de eliminar la copia
+no canónica. Los idénticos se pueden deduplicar en cuanto se confirme
+su clase A/B arriba (ya confirmada).
+
+### Reconciliación 14-dic-2026 (solo lectura)
+
+Comparación por **contenido** (hash SHA-1, excluyendo `.git`,
+`node_modules`, `.venv`, builds), no solo por `HEAD`. Resultado: en los
+tres casos el lado canónico va por delante y el otro lado **no contiene
+trabajo único**.
+
+- **`proyecto-contabilidad` (A = F:)** — `fc36d19` es ancestro de
+  `d3d6ce2` y `origin/dev-app` = F:. **0 ficheros exclusivos en ext4**.
+  F: tiene 38 ficheros que ext4 no tiene, todos generados/fechados el
+  11-dic (`app/clientes/.../EXO_20261211_*.xlsx`,
+  `app/work/insumo350_*.xlsx`, `formatos-excel/_backup/*.xlsm`, logs).
+  Los 7 ficheros distintos son versiones más nuevas en F:
+  (`drpn-core/.../retefuente/f350.py`, `test_f350.py`, `ui_350.py`,
+  `SOURCES.txt`, `cliente_info.json`). → La copia ext4 no tiene trabajo
+  único: eliminable tras autorización.
+- **`Rmind` (B = ext4)** — ext4 va 12 commits por delante y ya está
+  empujado (`6581655` = `origin/master`). En F: solo hay 3 ficheros
+  ausentes en ext4, todos basura o duplicado de mayúsculas:
+  `%i` (8 KB, abril), `ruta del archivo` (2 B, dic-2025) y
+  `src/utils/TYPES.TS` (variante de `src/utils/types.ts` en NTFS). Los
+  7 distintos son `package-lock.json`/`.gitignore`/`compile_commands.json`
+  y un `.tsx` con diferencias de fin de línea. → Clon de F:
+  prescindible; se re-clona desde GitHub si se necesita en Windows.
+- **`ubuntu-windows` (B = ext4)** — ext4 va 5 commits por delante y ya
+  está empujado (`6bbdcee` = `origin/main`). F: está en el Initial
+  commit con versiones viejas de `Migrar-A-Ubuntu.ps1`,
+  `Restaurar-En-Ubuntu.sh` y `PLAN.md`; **0 ficheros exclusivos**. →
+  Clon de F: prescindible.
+
+### Comparación por contenido de las copias ext4 clase A (14-dic-2026)
+
+SHA-1 de cada fichero (excluye `.git`, `node_modules`, `.venv`, builds)
+de la copia ext4 contra la de `F:`. Resultado: **0 ficheros exclusivos de
+ext4** en todas; la copia ext4 no contiene nada que no esté ya en F:.
+
+| Copia ext4 (clase A) | Tamaño ext4 | Ficheros exclusivos ext4 |
+|---|---|---|
+| `CURSO HIJO` | 1,02 MB | 0 |
+| `EMPRENDIMIENTOS` | 7,70 MB | 0 |
+| `Fotos-Perfiles` | 4,03 MB | 0 |
+| `OBS-stream-twitch` | 4,85 GB | 0 |
+| `capturas` | 0,08 MB | 0 |
+| `demanda-mama` | 387,6 MB | 0 |
+| `n8n` | 399,3 MB | 0 |
+| `videos-ads` | 19,6 MB | 0 |
+| `TRABAJO-REMOTO` | 7,5 GB | 0 (7 ficheros distintos: todos más nuevos en F:) |
+| `1-PROYECTOS-VSCODE/archivos-para-inicio-projectos-copiar-pegar` | 224 MB | 0 |
+| `1-PROYECTOS-VSCODE/colores-pallette` | 1,1 MB | 0 |
+| `revelaciones-mentales` (sin `Rmind` ni `rmind-studio`) | 3,2 GB | 0 |
+| `PLAN-COURSERA-upwork`, `guion.txt`, `chat-Deposito-Petromil.zip`, `Screenshot_*.png` | <16 KB | archivos idénticos |
+
+`motico-app` y `rmind-studio` (clase B) también se compararon: 0
+ficheros exclusivos y 0 distintos. Decisión 14-dic: `motico-app` se
+trabaja **también desde Windows**, así que su clon NTFS se conserva y se
+sincroniza vía bare puente `D:\Repositorios\motico-app.git` (sin remoto).
+
+**Carpetas vacías de `TRABAJO-REMOTO` en ext4** (`Automatización de
+Procesos contables`, `claudio-n8n-workflow-builder`,
+`curo-data.science-4-bussiness` + `forecasting-ventas`,
+`exogena-automatizacion`, `infraestructura-ia-openrouter`): creadas el
+11-dic-2026 03:13 (misma hora que la restauración en Ubuntu), **no
+existen en F:**, ni en el backup `06-Proyectos-Fuente` de D:, ni en
+ningún commit del repo paraguas. Son residuo del script de restauración
+que hacía `mkdir -p` + `cp -a` sobre rutas del manifiesto (incluidas las
+ignoradas por `.gitignore`, como `exogena-automatizacion/` y
+`curo-data.../`), sin nada que copiar. No es que existan en Windows: el
+nombre sí venía del inventario de Windows, pero la carpeta ya no estaba.
+
+Conclusión: no hay historias que fusionar ni trabajo que rescatar de los
+lados no canónicos. Las copias ext4 de clase A (~17 GB) son eliminables,
+previo respaldo y autorización expresa. Las carpetas vacías se pueden
+borrar sin respaldo (no contienen nada).
+
+### Dedup ejecutado 14-dic-2026 (copia ext4 → nada; F: intacto)
+
+Autorizado por el usuario. **No se tocó nada en `F:`** (verificado antes y
+después: las 25 entradas de `/mnt/Escritorio-F/escritorio` y las 23 de
+`revelaciones-mentales` siguen completas).
+
+**Borradas en ext4** (~13 GB liberados; ext4 pasó a 44 GB libres):
+
+- Carpetas completas: `CURSO HIJO`, `EMPRENDIMIENTOS`, `Fotos-Perfiles`,
+  `capturas`, `demanda-mama`, `n8n`, `videos-ads`,
+  `1-PROYECTOS-VSCODE/archivos-para-inicio-projectos-copiar-pegar`,
+  `1-PROYECTOS-VSCODE/colores-pallette`.
+- Sueltos: `PLAN-COURSERA-upwork`, `guion.txt`, `chat-Deposito-Petromil.zip`,
+  `Screenshot_1796749680.png`.
+- `revelaciones-mentales/**`: **todo** salvo `rmind-app/Rmind` y
+  `rmind-app/rmind-studio` (assets, PSD, CapCut, `Headspace`,
+  `copia-seguridad`, `src`, etc.).
+- Vacías de `TRABAJO-REMOTO`: `Automatización de Procesos contables`,
+  `claudio-n8n-workflow-builder`, `curo-data.science-4-bussiness`
+  (+ `forecasting-ventas`), `exogena-automatizacion`,
+  `infraestructura-ia-openrouter`.
+
+**Conservadas en ext4** (decisión del usuario): `OBS-stream-twitch`,
+`motico/motico-app`, `TRABAJO-REMOTO` completo, `1-PROYECTOS-VSCODE/**`
+(landings, sdd, ubuntu-windows), `rmind-app/Rmind`, `rmind-app/rmind-studio`
+y el PDF `revelaciones-mentales/Copia de Prompts…` (movido de
+`rmind-app/` a la raíz del proyecto).
+
+**Incidencias:** `~/proyectos` estaba en `dr-xr-xr-x` (sin bit de
+escritura para el dueño); el primer `rm` vació los subdirectorios pero no
+pudo borrar los directorios de primer nivel. Se restauró con
+`chmod u+w ~/proyectos` (nunca estuvo la propiedad ni la ACL alterada,
+solo el bit `w` del directorio) y se completó el borrado. `rm` no se usa
+en el resto del plan: ojo si algún script vuelve a quitar el bit `w`.
+
+Estado actual de `~/proyectos`: `1-PROYECTOS-VSCODE` (443 MB),
+`OBS-stream-twitch` (4,9 GB), `motico` (272 MB),
+`revelaciones-mentales` (5,0 GB), `TRABAJO-REMOTO` (8,1 GB) = ~19 GB.
 
 ### Ejecución preparada
 
