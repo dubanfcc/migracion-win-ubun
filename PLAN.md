@@ -1,5 +1,8 @@
 # Plan: Ubuntu 26.04 LTS en Dual Boot con Windows 10
 
+> Checklist operativa (hecho/pendiente): [`tasks.md`](tasks.md).
+> Guía para agentes: [`AGENTS.md`](AGENTS.md).
+
 ## 1. Hardware y carga de trabajo
 
 - Laptop Intel Core i5 de 8.ª generación, Intel UHD Graphics 620, 16 GB de RAM.

@@ -15,6 +15,8 @@ de sistema.
 ```
 PLAN.md                        Plan completo: discos, particiones, migración,
                                reconciliación de copias y estado verificado.
+tasks.md                       Checklist hecho/pendiente (se actualiza al cerrar tareas).
+AGENTS.md                      Guía de lectura y reglas para agentes.
 Migracion/
   Migrar-A-Ubuntu.ps1          Windows -> D:\Migracion-Ubuntu (carpetas 01-10).
   Restaurar-En-Ubuntu.sh       D:\Migracion-Ubuntu -> Ubuntu (con --dry-run).
