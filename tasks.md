@@ -149,8 +149,10 @@ Detalle y evidencias: [`PLAN.md`](PLAN.md) §14.
 
 - [x] Rmind: dependencias recreadas (`node_modules` 2,7 GB) y
       `android/local.properties`
-- [ ] Dependencias del resto de proyectos activos (landings, sdd, motico,
-      rmind-studio)
+- [x] `rmind-studio`: `npm ci` (81 paquetes, 144 MB) y venv del alineador
+      en Python 3.14 (`faster-whisper` + `ctranslate2`, probado con audio
+      real); `verify:env` 8/9. Queda el venv 3.12 completo (`skia`/Kokoro)
+- [ ] Dependencias del resto de proyectos activos (landings, sdd, motico)
 - [x] Bare puentes `D:\Repositorios\motico-app.git` y
       `D:\Repositorios\rmind-studio.git` creados
 - [x] Repos publicados en GitHub: `dubanfcc/rmind-studio` (`782893a`)
