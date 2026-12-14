@@ -1017,11 +1017,11 @@ no instalado). Vía limpia pendiente si se quisiera: `fdinfo` +
 | Autostart usuario | `web-fondo.desktop` (fondo Artificial Analysis) y `omniroute.desktop` |
 | Dock | `ubuntu-dock` DESHABILITADA; posición de `dash-to-dock` = `LEFT` |
 | Snaps | 14 (Firefox, snap-store, firmware-updater, gtk-common-themes, icon-theme-papirus, mesa-2404, gnome-46-2404…) |
-| `ufw` | **Activado** (verificado 2026-12-14; el firewall está `active` + `enabled`) |
+| `ufw` | Desactivado (`/etc/ufw/ufw.conf` → `ENABLED=no`; la unidad `ufw.service` figura `active` pero no carga reglas) |
 
 ### 14.7 Pendiente derivado de esta sección
 
 - Relogin para activar el parche de GPU de `vitals widget`.
-- Decidir si se activa `ufw`: ya está activo y habilitado; falta revisar que no
-  bloquee `adb`/emulador, mDNS ni el servidor local de Expo.
+- Decidir si se activa `ufw` (`ENABLED=no`): si se activa, permitir antes
+  `adb`/emulador, mDNS y el servidor local de Expo.
 - Decidir GPU real vía `fdinfo` (sin root) o dejar la aproximación actual.

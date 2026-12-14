@@ -115,8 +115,9 @@ están (sin borrar).
 - [x] zram 6 GB (zstd, prioridad 100) + swappiness 180 + page-cluster 0
 - [x] Revisar swapfile: 4 GB, 2,6 GB usados sin presión (PSI 0) y zram 3,4×;
       se mantiene 4 GB, subir solo si zram se llena o aparece `full avg10>5`
-- [x] Limpieza revisada (14-dic): 1 solo kernel instalado (nada que
-      purgar), journal 79 MB y `/var/cache/apt` 284 MB (sanos, sin tocar)
+- [x] Limpieza ejecutada (14-dic): 155 huérfanos KDE/KF6 (~200 MB)
+      eliminados con `autoremove` y `/var/cache/apt` 284 MB → 56 KB;
+      1 solo kernel y journal de 79 MB (nada que purgar)
 - [x] Docker: sin Docker por ahora
 - [x] Modelos de IA locales: no se usan (decisión 14-dic)
 
@@ -139,8 +140,8 @@ Detalle y evidencias: [`PLAN.md`](PLAN.md) §14.
 - [x] Limpiar 3 extensiones fantasma de `enabled-extensions`
       (`clipboard-indicator`, `blur-my-shell`, `Vitals@CoreCoding.com`)
 - [ ] Relogin para activar el parche de GPU de `vitals widget`
-- [ ] Revisar reglas de `ufw` (activo desde 14-dic): que no bloquee
-      `adb`/emulador, mDNS ni el servidor local de Expo
+- [ ] Decidir si se activa `ufw` (hoy inactivo: `ENABLED=no`; la unidad
+      `ufw.service` sí figura `active`)
 - [ ] Opcional: GPU real vía `fdinfo`/`drm-client-id` (sin root) en lugar de
       la aproximación por frecuencia
 
