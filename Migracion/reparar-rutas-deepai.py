@@ -38,7 +38,7 @@ import sqlite3
 import sys
 
 DB = os.path.expanduser("~/.deepai-code/userdata/statev2.sqlite")
-H = "/home/hxc/proyectos"          # segmento de 9 letras (verificado)
+H = os.path.expanduser("~/proyectos")
 ESC = "escritorio"                  # carpeta real en NTFS F:
 BS = "\\"
 
