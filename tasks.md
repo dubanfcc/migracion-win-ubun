@@ -143,6 +143,10 @@ Detalle y evidencias: [`PLAN.md`](PLAN.md) §14.
       rmind-studio)
 - [x] Bare puentes `D:\Repositorios\motico-app.git` y
       `D:\Repositorios\rmind-studio.git` creados
+- [x] Repos publicados en GitHub: `dubanfcc/rmind-studio` (`782893a`)
+      y `dubanfcc/motico-app` (`98d4e03`), con `origin` en ext4 y en `F:`
+- [x] Remotos HTTPS migrados a SSH (`git@github.com:`); la clave
+      `id_ed25519_github` responde *Hi dubanfcc!*
 - [x] Android SDK mínimo (`cmdline-tools`, platforms 35/36, emulator)
 - [x] AVD `rmind_api35` creado
 - [x] Prueba web-first (`expo start --web`)

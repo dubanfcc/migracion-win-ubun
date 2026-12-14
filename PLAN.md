@@ -704,6 +704,29 @@ En `sdd` el remoto `local` del clon de F: apunta al clon **ext4**
 | `dubanfcc/app-contador-drpn` | `origin/dev-app` | ✅ ya al día |
 | `dubanfcc/hermes-contador-skills` | `origin/main` | ✅ ya al día |
 
+**4 bis. Repos creados en GitHub (14-dic-2026)** — ninguno tenía remoto
+público; los bare de `D:` fueron el paso previo:
+
+| Repo nuevo | Commit inicial | Bare `D:` (se mantiene) |
+|---|---|---|
+| `dubanfcc/rmind-studio` | `782893a` | `rmind-studio.git` |
+| `dubanfcc/motico-app` | `98d4e03` | `motico-app.git` |
+
+Ambos con remoto `origin` en los clones de ext4 **y** de `F:`; el bare
+`local` se queda como copia local rápida (no depende de la red).
+Antes de publicar se revisó que el historial no tuviera `ghp_`/`sk-`/`AKIA`
+ni `.env` versionados, y que `.git` fuera pequeño (`rmind-studio` 2,5 MB,
+`motico-app` 4,3 MB).
+
+**4 ter. Remotos migrados a SSH.** Todos los `origin` que eran HTTPS
+pasaron a `git@github.com:` (`sdd`, `hermes-contador-skills`, `thascont`,
+`NIM-Models-Speed_Test`, `app-contador-drpn` y el clon de `F:` de `sdd`).
+Motivo: la clave `~/.ssh/id_ed25519_github` ya estaba autorizada y
+funcionando (`ssh -T` → *Hi dubanfcc!*), mientras que HTTPS dependía de un
+token y de la línea `credential "https://api.github.com" provider = github`
+que en Ubuntu no resuelve. **Conclusión: en Ubuntu no hacen falta tokens
+para git; solo para la API si algún día se usa `gh`.**
+
 **Autenticación (incidente y aprendizaje).** `ubuntu-laptop-dubanfcc` es
 el *nombre de un token*, no un usuario: usarlo como login devuelve
 «Incorrect username or password». El usuario real es
