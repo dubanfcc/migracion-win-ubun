@@ -64,6 +64,29 @@ cerrar una tarea, marcar aquí y actualizar `PLAN.md` si cambia el estado.
 - [x] Docker: sin Docker por ahora
 - [ ] Decidir modelos de IA locales (si sí: objetivo 150 GB)
 
+## Escritorio GNOME (14-dic-2026)
+
+Detalle y evidencias: [`PLAN.md`](PLAN.md) §14.
+
+- [x] Auditoría de sesiones: Wayland pura, sin sesión X11 alternativa,
+      0 servicios fallidos (`PLAN.md` §14.1)
+- [x] Inventario de 13 extensiones (6 usuario + 7 sistema) y estado
+      (`PLAN.md` §14.2)
+- [x] Evaluar medidores de recursos y elegir **`vitals widget`**
+      (`PLAN.md` §14.3)
+- [x] Descartar conky (incompatible con GNOME Wayland): desinstalado, purgado
+      y eliminado su instalador (`PLAN.md` §14.1, §14.3)
+- [x] Parchear detección de GPU en `vitals widget` (ruta sysfs obsoleta)
+      (`PLAN.md` §14.4)
+- [x] Silenciar aviso «Missing theme snaps» de `snapd-desktop-integration`
+      (`PLAN.md` §14.5)
+- [x] Limpiar 3 extensiones fantasma de `enabled-extensions`
+      (`clipboard-indicator`, `blur-my-shell`, `Vitals@CoreCoding.com`)
+- [ ] Relogin para activar el parche de GPU de `vitals widget`
+- [ ] Decidir si se activa `ufw` (ahora desactivado)
+- [ ] Opcional: GPU real vía `fdinfo`/`drm-client-id` (sin root) en lugar de
+      la aproximación por frecuencia
+
 ## Proyectos y Android
 
 - [ ] Recrear dependencias por proyecto (`node_modules`, `.venv`, builds)

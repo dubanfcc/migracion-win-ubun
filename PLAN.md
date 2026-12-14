@@ -739,3 +739,121 @@ Leccion: **no re-ejecutar el restore sobre un sistema ya restaurado** y
 verificar ruta+contenido del script antes de ejecutarlo. El script nuevo
 en D: ya es la version segura; la vieja quedo guardada en
 `Migracion/rescate-accidente-2026-12-13/` solo como registro.
+
+## 14. Escritorio GNOME: extensiones, sesiones y medidores de recursos (14-dic-2026)
+
+Estado verificado por comandos de solo lectura el 2026-12-14.
+
+### 14.1 Entorno de sesión
+
+- Ubuntu 26.04.1 LTS, kernel `7.0.0-48-generic`, **GNOME Shell 50.1**.
+- Sesión **Wayland pura**: `Type=wayland`, `Class=user`, `Active=yes`.
+  `/usr/share/wayland-sessions/` solo contiene `ubuntu.desktop`; **no hay
+  sesión X11 disponible**.
+- `graphical.target` por defecto; arranque 1min 3,9s (firmware 30,3s +
+  loader 13,2s + kernel 3,8s + initrd 2,8s + userspace 14,0s).
+- 0 servicios fallidos (usuario y sistema).
+
+Consecuencia: en Wayland **no se puede recargar GNOME Shell sin cerrar
+sesión** (`Eval` está bloqueado por seguridad y `ReloadExtension` no existe
+en Shell 50). Cualquier cambio de código de extensión exige relogin.
+Herramientas X11 (conky) son inviables: GNOME **no implementa
+`wlr-layer-shell`** y bajo XWayland mutter recoloca las ventanas ancladas.
+
+### 14.2 Extensiones instaladas (13)
+
+| UUID | Nombre | Versión | Origen | Estado |
+|---|---|---|---|---|
+| `dash-to-panel@jderose9.github.com` | Dash to Panel | 74 | usuario | ACTIVE |
+| `arcmenu@arcmenu.com` | ArcMenu | 70.0 | usuario | ACTIVE |
+| `vitalsWidget@ctrln3rd.github.com` | vitals widget | 10 | usuario | ACTIVE |
+| `caffeine@patapon.info` | Caffeine | 61 | usuario | ACTIVE |
+| `copyous@boerdereinar.dev` | Copyous | 2.1.2 | usuario | ACTIVE |
+| `user-theme@gnome-shell-extensions.gcampax.github.com` | User Themes | 50.4 | usuario | ACTIVE |
+| `ding@rastersoft.com` | Desktop Icons NG | — | sistema | ACTIVE |
+| `ubuntu-appindicators@ubuntu.com` | Ubuntu AppIndicators | — | sistema | ACTIVE |
+| `tiling-assistant@ubuntu.com` | Ubuntu Tiling Assistant | 54 | sistema | ACTIVE |
+| `snapd-prompting@canonical.com` | SNAPD Permission Prompting | — | sistema | ACTIVE |
+| `snapd-search-provider@canonical.com` | Snapd Search Provider | — | sistema | ACTIVE |
+| `web-search-provider@ubuntu.com` | Web Search Provider | — | sistema | ACTIVE |
+| `ubuntu-dock@ubuntu.com` | Ubuntu Dock | 105 | sistema | INITIALIZED (desplazada por Dash to Panel) |
+
+`enabled-extensions` en gsettings ya **no contiene referencias fantasma**
+(se limpiaron el 2026-12-14 `clipboard-indicator@tudmotu.com`,
+`blur-my-shell@aunetx` y `Vitals@CoreCoding.com`).
+
+### 14.3 Medidores de recursos: qué funciona y qué no
+
+Objetivo del usuario: widget flotante estilo IObit Performance Monitor.
+
+| Opción | Veredicto |
+|---|---|
+| `gnome-system-monitor` | Instalado. Ventana normal, no flotante. |
+| `glances` / `htop` | Instalados. Terminal (glances registra servicio systemd). |
+| `resources` (net.nokyan.Resources) | Instalado. Ventana GTK4, **sin modo widget**. |
+| **`vitals widget` (extensión)** | **ELEGIDA y funcionando**: medidor sobre el escritorio. |
+| `conky` | **Descartado**: imposible en GNOME Wayland (§14.1). Desinstalado y purgado. |
+
+### 14.4 Parche aplicado a `vitals widget` (GPU)
+
+`sensors/gpu.js` buscaba `${baseDir}/gt/gt0/rps_act_freq_mhz`, ruta que **no
+existe** en kernels actuales; por eso `_detectGPUs()` no encontraba la GPU,
+`_gpuType` quedaba en `"none"` y `getValue()` devolvía 0 sin leer nada.
+
+Rutas reales del kernel (i915, card1 = Intel UHD 620):
+
+| Fichero | Valor |
+|---|---|
+| `/sys/class/drm/card1/gt_cur_freq_mhz` | 500 |
+| `/sys/class/drm/card1/gt_max_freq_mhz` | 1100 |
+| `/sys/class/drm/card1/gt_min_freq_mhz` | 300 |
+
+Parche (`gpu.js`, copia original en `gpu.js.bak.20261213235126`):
+1. Detección en `/sys/class/drm/cardN/gt_cur_freq_mhz` y
+   `gt_act_freq_mhz`, con fallback a la ruta antigua.
+2. Nuevo helper `_readIntelUsage()` que convierte frecuencia → % con el
+   rango real 300–1100 MHz.
+
+Limitación conocida y aceptada: **es una aproximación por frecuencia, no %
+real de uso**. El kernel no expone uso de la UHD 620 sin root (`debugfs`
+montado `700 root`, usuario **no** está en grupo `render`, `intel_gpu_top`
+no instalado). Vía limpia pendiente si se quisiera: `fdinfo` +
+`drm-client-id` (sin root). **Requiere relogin** para cargar el módulo nuevo.
+
+### 14.5 Tema de iconos y aviso «Missing theme snaps»
+
+- Tema activo: `Papirus-Dark-Yellow` (capa local de 3 MB en
+  `~/.local/share/icons/`, `Inherits=Papirus-Dark,breeze-dark,hicolor`;
+  252 archivos en `places/` + `symbolic/places`, colores `#f9bd30`/`#e19d00`).
+- El aviso lo emite `snapd-desktop-integration`: compara el tema activo con
+  los snaps de tema y al no existir un snap llamado `Papirus-Dark-Yellow`
+  registra `Missing theme snaps`. **No existe paquete que lo resuelva**: el
+  snap `icon-theme-papirus` solo provee `Papirus`, `Papirus-Dark` y
+  `Papirus-Light`; el paquete de carpetas amarillas de gnome-look es
+  redundante con la capa local (22 MB frente a 3 MB).
+- Solución aplicada (2026-12-14): silenciar notificaciones de ese servicio.
+  El app-id real es **`snapd-desktop-integration-snapd-desktop-integration`**
+  (no el obvio). Comando y reversión:
+  ```bash
+  gsettings set org.gnome.desktop.notifications.application:/org/gnome/desktop/notifications/application/snapd-desktop-integration-snapd-desktop-integration/ enable false
+  # revertir: ... enable true
+  ```
+
+### 14.6 Otras configuraciones verificadas
+
+| Elemento | Valor |
+|---|---|
+| Esquema de color | `prefer-dark`; GTK `Adwaita-dark`; cursor `Adwaita`; acento `blue` |
+| Fuente | `Segoe UI Light 11` (+ Montserrat y Microsoft instaladas en `~/.local/share/fonts`) |
+| Reloj | `24h`; porcentaje de batería en barra: `false` |
+| GTK css propio | `~/.config/gtk-3.0/gtk.css` y `gtk-4.0/gtk.css` → `-gtk-icon-style: regular` |
+| Autostart usuario | `web-fondo.desktop` (fondo Artificial Analysis) y `omniroute.desktop` |
+| Dock | `ubuntu-dock` DESHABILITADA; posición de `dash-to-dock` = `LEFT` |
+| Snaps | 14 (Firefox, snap-store, firmware-updater, gtk-common-themes, icon-theme-papirus, mesa-2404, gnome-46-2404…) |
+| `ufw` | Desactivado |
+
+### 14.7 Pendiente derivado de esta sección
+
+- Relogin para activar el parche de GPU de `vitals widget`.
+- Decidir si se activa `ufw`.
+- Decidir GPU real vía `fdinfo` (sin root) o dejar la aproximación actual.
